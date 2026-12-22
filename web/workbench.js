@@ -14,8 +14,8 @@ let fieldImage = null;
 let fieldImageSource = null;
 
 const starterObjects = new Set(['source','convex','concave','prism','slab','mirror','screen','aperture']);
-const starterPresets = new Set(['focus','spectrum','divergence','reflection','empty']);
-const simpleFields = new Set(['name','x','y','angle','spectrum','wavelength','rays','height','width','spread','intensity','leftSag','rightSag','index','gap','speed','mass','gravity','density','reaction','a','b','c','rate','temperature','duration','expression','variables','at','start','end','variable']);
+const starterPresets = new Set(['focus','spectrum','divergence','reflection','netra','empty']);
+const simpleFields = new Set(['name','x','y','angle','spectrum','wavelength','rays','height','width','spread','intensity','leftSag','rightSag','index','gap','coupling','deflection','leakage','acceptance','focal','cone','transmission','speed','mass','gravity','density','reaction','a','b','c','rate','temperature','duration','expression','variables','at','start','end','variable']);
 const fieldDefaults = {enabled:false,expression:'1.42 - 0.14*v^2',width:1000,height:600,x:0,y:0,taper:40,step:5,grid:65};
 
 function initWorkbench(){
@@ -191,7 +191,7 @@ function drawIndexField(field){
 function addDetectorReadout(){
   const container=$('inspector').querySelector('.inspector-content');if(!container)return;
   const section=document.createElement('section');section.className='detector-readout';section.innerHTML='<div class="section-title">Detector measurements</div><div id="detector-data"></div><canvas id="detector-profile" width="240" height="100" aria-label="Detector spot profile"></canvas><button class="field-button advanced-only" id="export-detector">Export detector CSV</button>';container.appendChild(section);
-  $('export-detector').onclick=()=>{const result=data.optics?.detectors?.find(d=>d.id===selected);if(!result)return;const csv='position_mm,wavelength_nm,power\n'+result.hits.map(row=>row.join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='lexpo-detector.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
+  $('export-detector').onclick=()=>{const result=data.optics?.detectors?.find(d=>d.id===selected);if(!result)return;const csv='incidence_deg,position_mm,wavelength_nm,power,source_id\n'+(result.angles||result.hits.map(h=>['',...h,''])).map(row=>row.join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='lexpo-detector.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
   updateDetectorReadout();
 }
 
@@ -199,7 +199,8 @@ function updateDetectorReadout(){
   const pane=$('detector-data'),plot=$('detector-profile');if(!pane||!plot)return;
   const result=data.optics?.detectors?.find(d=>d.id===selected),object=effectiveProject().objects.find(o=>o.id===selected);
   if(!result||!object){pane.textContent='Run the ray trace to measure light at this detector.';return;}
-  pane.innerHTML=`<div class="detector-stats"><span>Received power<strong>${format(result.fraction*100,3)}%</strong></span><span>Ray hits<strong>${result.hits.length}</strong></span><span>RMS spot width<strong>${format(result.rms,3)} mm</strong></span><span>Centroid<strong>${format(result.centroid,3)} mm</strong></span></div>`;
+  pane.innerHTML=`<div class="detector-stats"><span>Received power<strong>${format(result.fraction*100,3)}%</strong></span><span>Ray hits<strong>${result.hits.length}</strong></span><span>RMS spot width<strong>${format(result.rms,3)} mm</strong></span><span>Centroid<strong>${format(result.centroid,3)} mm</strong></span><span>Mean incidence<strong>${format(result.meanAngle,3)}°</strong></span><span>Angular RMS<strong>${format(result.angleRms,3)}°</strong></span></div>`;
+  const sources=Object.entries(result.sources||{});if(sources.length>1){pane.insertAdjacentHTML('beforeend',`<div class="wet-composition">${sources.map(([id,power])=>`<div><span>${escape(project.objects.find(o=>o.id===Number(id))?.name||'Source '+id)}</span><strong>${format(power,6)}</strong></div>`).join('')}</div>`);}
   const c=plot.getContext('2d'),w=plot.width,h=plot.height; c.fillStyle='#080808';c.fillRect(0,0,w,h);c.strokeStyle='#353535';c.beginPath();c.moveTo(15,h-17);c.lineTo(w-15,h-17);c.stroke();
   const bins=Array.from({length:40},()=>({power:0,wavelength:0}));for(const [pos,lambda,power] of result.hits){const i=Math.max(0,Math.min(39,Math.floor((pos/object.height+.5)*40)));bins[i].power+=power;bins[i].wavelength+=lambda*power;}
   const peak=Math.max(...bins.map(b=>b.power),1e-12),binWidth=(w-30)/bins.length;bins.forEach((bin,i)=>{if(!bin.power)return;const height=bin.power/peak*(h-25);c.fillStyle=wavelengthColor(bin.wavelength/bin.power,.85);c.fillRect(15+i*binWidth,h-17-height,binWidth-1,height);});c.fillStyle='#aaa';c.font='10px Consolas';c.textAlign='left';c.fillText(`${format(-object.height/2)} mm`,15,h-4);c.textAlign='right';c.fillText(`${format(object.height/2)} mm`,w-15,h-4);

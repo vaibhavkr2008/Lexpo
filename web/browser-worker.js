@@ -6,14 +6,23 @@ let enginePromise;
 let pythonPromise;
 let experimentsPromise;
 let queue = Promise.resolve();
+const revision = new URL(self.location.href).searchParams.get('v');
+
+async function fetchRuntime(name) {
+  const url = new URL(name, self.location.href);
+  if (revision) url.searchParams.set('v', revision);
+  const response = await fetch(url);
+  if (!response.ok) throw Error(`Could not load ${name} (${response.status}).`);
+  return response;
+}
 
 async function loadRust() {
   if (!enginePromise) enginePromise = (async () => {
-    const response = await fetch('lexpo_engine.wasm');
+    const response = await fetchRuntime('lexpo_engine.wasm');
     if (!response.ok) throw Error('Could not load the Rust engine.');
     const result = await WebAssembly.instantiate(await response.arrayBuffer());
     return result.instance.exports;
-  })();
+  })().catch(error => { enginePromise=null; throw error; });
   return enginePromise;
 }
 
@@ -21,7 +30,7 @@ async function loadPython() {
   if (!pythonPromise) pythonPromise = (async () => {
     const python = await loadPyodide({indexURL: new URL('pyodide/', self.location.href).href});
     const rust = await loadRust();
-    const [source, laboratory] = await Promise.all([fetch('science.py').then(r=>r.text()),fetch('labchem.py').then(r=>r.text())]);
+    const [source, laboratory] = await Promise.all([fetchRuntime('science.py').then(r=>r.text()),fetchRuntime('labchem.py').then(r=>r.text())]);
     python.FS.writeFile('/home/pyodide/science.py', source);
     python.FS.writeFile('/home/pyodide/labchem.py', laboratory);
     python.registerJsModule('lexpo_web', {
@@ -66,19 +75,19 @@ def browser_dispatch(path, payload):
     return json.dumps(result, allow_nan=False)
 `);
     return python;
-  })();
+  })().catch(error => { pythonPromise=null; throw error; });
   return pythonPromise;
 }
 
 async function loadExperiments(python) {
   if (!experimentsPromise) experimentsPromise = (async () => {
     await python.loadPackage('numpy');
-    const [source, guide] = await Promise.all([fetch('experiments.py').then(r=>r.text()),fetch('guide.json').then(r=>r.text())]);
-    python.FS.mkdir('/home/pyodide/web');
+    const [source, guide] = await Promise.all([fetchRuntime('experiments.py').then(r=>r.text()),fetchRuntime('guide.json').then(r=>r.text())]);
+    if (!python.FS.analyzePath('/home/pyodide/web').exists) python.FS.mkdir('/home/pyodide/web');
     python.FS.writeFile('/home/pyodide/experiments.py', source);
     python.FS.writeFile('/home/pyodide/web/guide.json', guide);
     python.runPython('import experiments');
-  })();
+  })().catch(error => { experimentsPromise=null; throw error; });
   await experimentsPromise;
 }
 

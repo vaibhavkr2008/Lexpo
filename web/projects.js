@@ -25,7 +25,7 @@ function setActiveProject(value){activeProject=value;try{if(value?.location==='l
 function restoreLocalWorkspace(){
   setActiveProject(null);
   try{const saved=localStorage.getItem('lexpo-project-v1');if(saved){restore(JSON.parse(saved));return;}}catch{}
-  project={version:1,mode:'optics',objects:opticsPreset('focus'),optics:{ambient:1.000293,bounces:16},...structuredClone(defaults)};selected=project.objects[1]?.id;resetDerived();setMode('optics');
+  project={version:1,mode:'optics',objects:opticsPreset('focus'),optics:{ambient:1.000293,bounces:16,fresnel:0,minPower:1e-5},...structuredClone(defaults)};selected=project.objects[1]?.id;resetDerived();setMode('optics');
 }
 
 async function getCloud(){if(!cloudClient)cloudClient=(await import(lexpoAsset('cloud-client.js'))).cloud;return cloudClient;}
@@ -88,7 +88,7 @@ function renderProjectsDialog(){
   dialog.innerHTML=`<div class="dialog-header"><h2>Projects</h2><button class="icon-button" id="close-projects" aria-label="Close projects">×</button></div><div class="dialog-body"><div class="project-actions"><button class="small-button" id="new-project">New experiment</button><button class="small-button" id="import-project">Import JSON</button><button class="small-button" id="export-project">Export current</button></div><div class="project-section-tabs"><button data-project-location="local" class="${cloud?'':'active'}">This device</button><button data-project-location="cloud" class="${cloud?'active':''}">Online projects</button></div>${cloud&&account?`<div class="project-account"><span>${escape(account.name||account.email||'Signed in')}</span><button class="small-button" id="account-signout">Sign out</button></div>`:''}${content}${cloud&&cloudError?`<p class="project-error" role="status">${escape(cloudError)}</p>`:''}</div><div class="dialog-footer"><button class="small-button" id="done-projects">Done</button></div>`;
   $('close-projects').onclick=$('done-projects').onclick=()=>dialog.close();
   dialog.querySelector('.project-section-tabs').onclick=e=>{const b=e.target.closest('[data-project-location]');if(b){projectLocation=b.dataset.projectLocation;renderProjectsDialog();if(projectLocation==='cloud'){if(account)loadCloudProjects();else checkAccount();}}};
-  $('new-project').onclick=()=>{if(!confirm('Start a new experiment? Save your current work first if needed.'))return;setActiveProject(null);project={version:1,mode:'optics',objects:opticsPreset('focus'),optics:{ambient:1.000293,bounces:16},...structuredClone(defaults)};selected=project.objects[1]?.id;resetDerived();setMode('optics');dialog.close();};
+  $('new-project').onclick=()=>{if(!confirm('Start a new experiment? Save your current work first if needed.'))return;setActiveProject(null);project={version:1,mode:'optics',objects:opticsPreset('focus'),optics:{ambient:1.000293,bounces:16,fresnel:0,minPower:1e-5},...structuredClone(defaults)};selected=project.objects[1]?.id;resetDerived();setMode('optics');dialog.close();};
   $('import-project').onclick=()=>{dialog.close();$('file').click();};$('export-project').onclick=()=>$('export').click();
   if($('github-signin'))$('github-signin').onclick=loginGithub;if($('account-signout'))$('account-signout').onclick=signOut;
   if($('email-auth-form'))$('email-auth-form').onsubmit=submitEmailAuth;

@@ -15,7 +15,9 @@ def number(data, key, default, minimum, maximum):
 
 def optics(data, execute):
     ambient = number(data, 'ambient', 1.000293, 1, 2.5)
-    lines = ["OPTICS", f"ENV {ambient} {int(number(data, 'bounces', 16, 1, 64))}"]
+    fresnel = int(number(data, 'fresnel', 0, 0, 1))
+    min_power = number(data, 'minPower', 1e-5, 1e-10, .01)
+    lines = ["OPTICS", f"ENV {ambient} {int(number(data, 'bounces', 16, 1, 64))} {fresnel} {min_power}"]
     field = data.get('field')
     field_result = None
     if field and field.get('enabled'):
@@ -25,17 +27,35 @@ def optics(data, execute):
     surfaces = data.get("surfaces", [])
     rays = data.get("rays", [])
     detectors = []
-    if len(surfaces) > 80 or len(rays) > 400:
-        raise ValueError("Maximum of 80 objects and 400 emitted rays per simulation")
-    for surface in surfaces:
-        mode = int(number(surface, "mode", 0, 0, 7))
+    if len(surfaces) > 80 or len(rays) > 1200:
+        raise ValueError("Maximum of 80 surfaces and 1200 emitted rays per simulation")
+    for surface_index, surface in enumerate(surfaces, 1):
+        mode = int(number(surface, "mode", 0, 0, 13))
         index = number(surface, "index", 1.5, 1, 5)
         dispersion = number(surface, "dispersion", 0.015, 0, 1)
         loss = number(surface, "loss", 0, 0, 1)
-        parameter = number(surface, 'parameter', 0, 0, 2500)
-        secondary = number(surface, 'secondary', 1, 0.001, 2500)
-        if mode == 3 and parameter > 1:
-            raise ValueError('Beam splitter reflectance must be in [0, 1].')
+        parameter = number(surface, 'parameter', 0, -2000, 2500)
+        secondary = number(surface, 'secondary', 1, -360, 2500)
+        extra = number(surface, 'extra', 0, 0, 1)
+        coating = number(surface, 'coating', 1, 0, 1)
+        film_index = number(surface, 'filmIndex', 1.38, 1, 5)
+        film_thickness = number(surface, 'filmThickness', 0, 0, 5000)
+        if mode in (3, 11) and not 0 <= parameter <= 1:
+            raise ValueError('Optical transmission and reflectance must be between 0 and 1.')
+        if mode == 4 and (not 380 <= parameter <= 780 or secondary <= 0):
+            raise ValueError('Spectral center and bandwidth are invalid.')
+        if mode in (5, 12) and not 0 <= parameter <= 180:
+            raise ValueError('The polarization axis must be between 0 and 180 degrees.')
+        if mode == 7 and not 0 < parameter <= 2500:
+            raise ValueError('Grating groove density must be positive.')
+        if mode == 8 and (parameter < 0 or parameter+extra > 1 or not -180 <= secondary <= 180):
+            raise ValueError('Coupler extraction and leakage must sum to at most 1; deflection must be between −180 and 180 degrees.')
+        if mode == 9 and (not 0 <= parameter <= 90 or not 0 <= secondary <= 1):
+            raise ValueError('Angular filter cone or stopband transmission is invalid.')
+        if mode == 10 and not -180 <= parameter <= 180:
+            raise ValueError('Polarization rotation must be between −180 and 180 degrees.')
+        if mode == 13 and abs(parameter) < .1:
+            raise ValueError('Thin lens focal length must have magnitude at least 0.1 mm.')
         vertices = surface["vertices"]
         if not (2 if mode >= 3 else 3) <= len(vertices) <= 160:
             raise ValueError("An optical surface needs 2–160 vertices (3 or more for closed shapes).")
@@ -43,10 +63,10 @@ def optics(data, execute):
         for point in vertices:
             points.extend([number({"x": point[0]}, "x", 0, -4000, 4000),
                            number({"y": point[1]}, "y", 0, -4000, 4000)])
-        lines.append("SURFACE " + " ".join(map(str, [mode,index,dispersion,loss,parameter,secondary] + points)))
+        lines.append("SURFACE3 " + " ".join(map(str, [mode,index,dispersion,loss,parameter,secondary,extra,coating,film_index,film_thickness] + points)))
         detector = surface.get('detector')
         if mode == 2 and detector:
-            detectors.append(detector)
+            detectors.append((surface_index, detector))
     for ray in rays:
         angle = math.radians(number(ray, "angle", 0, -3600, 3600))
         values = [number(ray, "x", 0, -4000, 4000), number(ray, "y", 0, -4000, 4000),
@@ -54,35 +74,61 @@ def optics(data, execute):
                   number(ray, "intensity", 1, 0, 1), int(number(ray, "source", 0, 0, 1000000000)),
                   number(ray,'polarization',-1,-1,180)]
         lines.append("RAY " + " ".join(map(str, values)))
-    segments = execute("\n".join(lines))
-    result = {"segments": segments, "rays": len(rays)}
+    rows = execute("\n".join(lines))
+    truncated = any(len(row)==1 and row[0]==-1 for row in rows)
+    segments = [row for row in rows if len(row)>=7]
+    source_power = {}
+    for ray in rays:
+        source_id = int(number(ray,'source',0,0,1000000000))
+        source_power[source_id] = source_power.get(source_id,0)+number(ray,'intensity',1,0,1)
+    emitted = sum(source_power.values())
+    result = {"segments": [row[:7] for row in segments], "rays": len(rays), "emittedPower": emitted, "truncated": truncated}
     if detectors:
-        emitted = sum(number(ray,'intensity',1,0,1) for ray in rays)
-        result['detectors'] = [measure_detector(detector,segments,emitted) for detector in detectors]
+        result['detectors'] = [measure_detector(detector,segments,emitted,index,source_power) for index,detector in detectors]
     if field_result:
         result['field'] = field_result
     return result
 
 
-def measure_detector(detector, segments, emitted):
+def measure_detector(detector, segments, emitted, surface_index=None, source_power=None):
     x = number(detector,'x',0,-4000,4000); y = number(detector,'y',0,-4000,4000)
     angle = math.radians(number(detector,'angle',0,-3600,3600))
     half_width = number(detector,'width',8,.001,800)/2
     half_height = number(detector,'height',200,.001,800)/2
     cosine, sine = math.cos(angle),math.sin(angle)
     margin = math.hypot(half_width,half_height)+.002
+    acceptance = number(detector,'acceptance',90,0,90)
+    side = detector.get('side','both')
+    source_filter = int(number(detector,'sourceFilter',0,0,1000000000))
+    if source_filter and source_power is not None:
+        emitted = source_power.get(source_filter,0)
+    if side not in ('both','front','back'):
+        raise ValueError('Detector side must be both, front or back.')
     hits = []
+    angles = []
+    sources = {}
     for ray in segments:
+        if surface_index is not None and len(ray)>=8 and ray[7]!=surface_index:continue
+        if source_filter and int(ray[6])!=source_filter:continue
         dx,dy=ray[2]-x,ray[3]-y
         if abs(dx)>margin or abs(dy)>margin:continue
         u=dx*cosine+dy*sine;v=-dx*sine+dy*cosine
         if abs(u)<=half_width+.001 and abs(v)<=half_height+.001:
             if abs(abs(u)-half_width)<.002 or abs(abs(v)-half_height)<.002:
+                vx,vy=ray[2]-ray[0],ray[3]-ray[1]
+                normal=vx*cosine+vy*sine; tangent=-vx*sine+vy*cosine
+                if side=='front' and normal<=0 or side=='back' and normal>=0:continue
+                incidence=math.degrees(math.atan2(tangent,abs(normal)))
+                if abs(incidence)>acceptance+1e-8:continue
                 hits.append([v,ray[4],ray[5]])
+                angles.append([incidence,v,ray[4],ray[5],int(ray[6])])
+                sources[int(ray[6])]=sources.get(int(ray[6]),0)+ray[5]
     power=sum(h[2] for h in hits)
     centroid=sum(h[0]*h[2] for h in hits)/power if power else 0
     rms=math.sqrt(sum((h[0]-centroid)**2*h[2] for h in hits)/power) if power else 0
-    return {'id':detector['id'],'hits':hits,'power':power,'fraction':power/emitted if emitted else 0,'centroid':centroid,'rms':rms}
+    mean_angle=sum(h[0]*h[3] for h in angles)/power if power else 0
+    angle_rms=math.sqrt(sum((h[0]-mean_angle)**2*h[3] for h in angles)/power) if power else 0
+    return {'id':detector['id'],'hits':hits,'angles':angles,'sources':sources,'power':power,'fraction':power/emitted if emitted else 0,'centroid':centroid,'rms':rms,'meanAngle':mean_angle,'angleRms':angle_rms}
 
 
 def mechanics(data, execute):

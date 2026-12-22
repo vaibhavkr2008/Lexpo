@@ -1,7 +1,7 @@
 'use strict';
 
 let wetTechnique='transfer';
-let wetCatalog=null,wetCatalogPromise=null,wetResult=null,wetSelected=null,wetStock='hcl',wetLibraryTab='equipment',wetSearch='',wetActionTab='reagents',wetPlot='titration',wetSpectrum=null,wetUndo=[],wetBusy=false,wetOwner=null;
+let wetCatalog=null,wetCatalogPromise=null,wetCatalogError='',wetResult=null,wetSelected=null,wetStock='hcl',wetLibraryTab='equipment',wetSearch='',wetActionTab='reagents',wetPlot='titration',wetSpectrum=null,wetUndo=[],wetBusy=false,wetOwner=null;
 
 const glassKinds=new Set(['beaker','flask','test_tube','cylinder','volumetric','burette','pipette','cuvette','vial','dish','gas_syringe','calorimeter','wash_bottle']);
 const meterKinds=new Set(['ph_meter','balance','thermometer','conductivity','spectrometer','timer','gas_syringe','cylinder','voltmeter']);
@@ -20,7 +20,7 @@ function wetSelect(label,id,options){return `<label class="wet-input-label" for=
 function wetText(label,id,value,placeholder=''){return `<label class="wet-input-label" for="${id}">${escape(label)}<input id="${id}" type="text" value="${escape(value)}" placeholder="${escape(placeholder)}"></label>`;}
 function wetCard(label,value,unit=''){return `<div class="wet-reading"><span>${escape(label)}</span><strong>${value==null?'—':escape(typeof value==='number'?format(value,4):value)}<small>${escape(unit)}</small></strong></div>`;}
 
-async function loadWetCatalog(){if(wetCatalog)return wetCatalog;if(!wetCatalogPromise)wetCatalogPromise=lexpoApi('/api/laboratory/catalog').then(async r=>{if(!r.ok)throw Error('Could not load laboratory equipment');wetCatalog=await r.json();return wetCatalog;}).finally(()=>wetCatalogPromise=null);return wetCatalogPromise;}
+async function loadWetCatalog(){if(wetCatalog)return wetCatalog;if(!wetCatalogPromise){wetCatalogError='';wetCatalogPromise=lexpoApi('/api/laboratory/catalog').then(async r=>{const catalog=await r.json();if(!r.ok)throw Error(catalog.error||'Could not load laboratory equipment');wetCatalog=catalog;return wetCatalog;}).catch(error=>{wetCatalogError=error.message;throw error;}).finally(()=>wetCatalogPromise=null);}return wetCatalogPromise;}
 
 async function requestWet(action,params={},options={}){
   if(wetBusy)return null;wetBusy=true;const owner=project,previous=project.wetlab?structuredClone(project.wetlab):null;
@@ -42,7 +42,7 @@ async function simulateWetLab(version){
   try{await loadWetCatalog();if(requestId!==version||project.mode!=='wetlab')return;if(wetOwner!==project){wetUndo=[];wetResult=null;wetSelected=null;wetOwner=project;}
     if(!project.wetlab){await wetPreset(uiLevel==='easy'?'acid_base':'blank');}
     else await requestWet('inspect',{}, {undo:false});
-  }catch(error){if(project.mode==='wetlab')notify(error.message,true);}
+  }catch(error){if(project.mode==='wetlab'){$('simulation-state').textContent='Laboratory unavailable';$('status').textContent=error.message;renderWetLibrary();notify(error.message,true);}}
 }
 
 async function wetPreset(id){wetSelected=null;wetPlot='titration';wetActionTab=id==='acid_base'||id==='weak_acid'?'transfer':id==='galvanic'?'measure':'reagents';wetTechnique=wetActionTab==='transfer'?'titrate':'transfer';wetUndo=[];const out=await requestWet('preset',{preset:id},{undo:false});if(out&&wetActionTab==='transfer'){const burette=wetEquipment().find(e=>e.kind==='burette');if(burette)selectWet(burette.id);}else if(out&&id==='galvanic'){selectWet(wetEquipment().find(e=>e.kind==='voltmeter').id);}}
@@ -51,7 +51,7 @@ function wetUndoAction(){if(wetBusy||!wetUndo.length)return notify('There is not
 function wetAddEquipment(kind){const count=wetEquipment().length;requestWet('add_equipment',{kind,x:-380+(count%5)*190,y:-125+Math.floor(count/5)%3*150},{selectNew:true});}
 
 function renderWetLibrary(){
-  $('presets').parentElement.hidden=true;const library=$('library');if(!wetCatalog){library.innerHTML='<p class="empty">Loading the laboratory…</p>';return;}
+  $('presets').parentElement.hidden=true;const library=$('library');if(!wetCatalog){library.innerHTML=wetCatalogError?`<p class="empty">${escape(wetCatalogError)}</p><button class="field-button" id="wet-retry">Retry laboratory loading</button>`:'<p class="empty">Loading the laboratory…</p>';if($('wet-retry'))$('wet-retry').onclick=()=>{wetCatalogError='';renderWetLibrary();schedule();};return;}
   const state=wetState(),query=wetSearch.trim().toLowerCase();
   const equipment=wetCatalog.equipment.filter(e=>(uiLevel==='advanced'||studentEquipment.has(e.id))&&`${e.name} ${e.group}`.toLowerCase().includes(query));
   const reagents=(wetResult?.reagents||wetCatalog.stocks).filter(e=>`${e.name} ${e.formula} ${e.group}`.toLowerCase().includes(query));

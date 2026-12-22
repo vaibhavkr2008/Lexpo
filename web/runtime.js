@@ -2,13 +2,16 @@
 
 const lexpoBrowser = document.querySelector('meta[name="lexpo-runtime"]')?.content === 'browser';
 const lexpoAsset = path => new URL(path.replace(/^\//, ''), document.baseURI).href;
+const lexpoRevision = document.querySelector('meta[name="lexpo-version"]')?.content || '';
 let browserEngine;
 let browserRequestId = 0;
 const browserRequests = new Map();
 
 function browserCompute(path, data) {
   if (!browserEngine) {
-    browserEngine = new Worker(lexpoAsset('browser-worker.js'), {type:'module'});
+    const url=new URL(lexpoAsset('browser-worker.js'));
+    if(lexpoRevision)url.searchParams.set('v',lexpoRevision);
+    browserEngine = new Worker(url, {type:'module'});
     browserEngine.addEventListener('message', ({data: response}) => {
       const request = browserRequests.get(response.id);
       if (!request) return;

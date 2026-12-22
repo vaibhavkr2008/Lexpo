@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lexpo-version" content="0.5.0">
   <title>Lexpo — Experimental laboratory</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=0.5.0">
 </head>
 <body>
   <header class="topbar">
@@ -31,7 +32,7 @@
       <div class="viewport" id="viewport">
         <div class="viewport-toolbar"><div class="view-label"><span id="view-caption">Top view</span></div><div class="canvas-controls"><button id="grid" class="icon-button selected" title="Toggle grid">▦</button><button id="zoom-out" class="icon-button" title="Zoom out">−</button><button id="zoom-in" class="icon-button" title="Zoom in">+</button><button id="fit" class="icon-button" title="Reset camera">⊙</button></div></div>
         <canvas id="scene" aria-label="Interactive experiment view"></canvas>
-        <div class="view-hint" id="view-hint">Drag objects to reposition · Scroll to zoom</div>
+        <div class="view-hint" id="view-hint">Drag components · Shift-drag to pan · Scroll to zoom</div>
         <div class="scale" id="scale"><i></i> 100 mm</div>
       </div>
       <div id="wet-plot-controls" class="wet-plot-controls" hidden><button data-wet-plot="titration" class="active">Titration</button><button data-wet-plot="measurements">Measurements</button><button data-wet-plot="spectrum">Spectrum</button><button data-wet-plot="notebook">Notebook</button></div>
@@ -41,16 +42,18 @@
     </section>
     <aside class="sidebar right-panel"><div class="panel-heading"><span class="eyebrow">INSPECTOR</span><span id="inspector-count" class="counter"></span></div><div id="inspector"></div><div class="right-bottom" id="environment"></div></aside>
   </main>
-  <footer><span>Lexpo 0.4.0</span><span id="status" role="status"></span></footer>
+  <footer><span>Lexpo 0.5.0</span><span id="status" role="status"></span></footer>
   <div id="toast" role="status"></div>
   <dialog id="equation-dialog" class="workbench-dialog"></dialog>
   <dialog id="projects-dialog" class="workbench-dialog"></dialog>
-  <script src="runtime.js"></script>
-  <script src="engineering.js"></script>
-  <script src="phet.js"></script>
-  <script src="workbench.js"></script>
-  <script src="wetlab.js"></script>
-  <script src="projects.js"></script>
-  <script src="app.js"></script>
+  <dialog id="research-dialog" class="workbench-dialog"></dialog>
+  <script src="runtime.js?v=0.5.0"></script>
+  <script src="engineering.js?v=0.5.0"></script>
+  <script src="phet.js?v=0.5.0"></script>
+  <script src="workbench.js?v=0.5.0"></script>
+  <script src="wetlab.js?v=0.5.0"></script>
+  <script src="projects.js?v=0.5.0"></script>
+  <script src="research.js?v=0.5.0"></script>
+  <script src="app.js?v=0.5.0"></script>
 </body>
 </html>

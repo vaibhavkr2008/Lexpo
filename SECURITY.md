@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are developed on the current `main` branch and released through the official GitHub Pages build. The currently supported version is 0.4.x.
+Security fixes are developed on the current `main` branch and released through the official GitHub Pages build. The currently supported version is 0.5.x.
 
 ## Report a vulnerability
 

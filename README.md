@@ -20,11 +20,11 @@ Lexpo builds its Rust engine and opens the workspace at `http://127.0.0.1:8118`.
 
 To build the static edition locally, install the Rust `wasm32-unknown-unknown` target and run `python build_pages.py`. The build produces `site-build/`, which includes the browser runtime and cached simulation assets. The GitHub Pages workflow builds and deploys this directory on pushes to `main`.
 
-## Experiments available in version 0.4
+## Experiments available in version 0.5
 
 | Workspace | Capabilities |
 | --- | --- |
-| Optics | Parallel and divergent ray sources, individual visible wavelengths and white light, convex and concave lenses, custom lens profiles and glass polygons, prisms, mirrors, detectors and apertures. |
+| Optics | Configurable ray sources, lenses and custom geometry, mirrors, prisms, waveguides, directional couplers, polarization splitters and rotators, angular filters, neutral-density filters, baffles, Fresnel reflections, material absorption, directional detectors and optical parameter sweeps. |
 | Mechanics | Projectile motion with gravity, quadratic air resistance, air density, wind, mass, drag coefficient, cross-sectional area and ground restitution. |
 | Chemistry | Configurable wet laboratory with movable glassware, 32 stock chemicals, custom solutes, instruments, titration, precipitation, filtration, gas collection, calorimetry, spectroscopy and electrochemical cells. Includes first-order, bimolecular and reversible kinetics in a separate workspace. |
 | Mathematics | Evaluate formulas, define variables and constants, graph functions, and assign a computed value to an experiment parameter. |
@@ -34,6 +34,24 @@ To build the static edition locally, install the Rust `wasm32-unknown-unknown` t
 | PhET | 190 entries across physics, chemistry, biology, Earth and space science, and mathematics. 129 HTML5 files, 53 Java JARs and 8 Flash SWFs are cached locally. |
 
 Select an element on the optical bench or in the object list to edit its properties. Custom lenses use two editable signed parabolic surface profiles, and custom polygons accept arbitrary vertex pairs. The bench also includes beam splitters, transmission filters, linear polarizers, curved mirrors, ray-grating orders and waveguides. Use 2D mode to move the elements and 3D mode to orbit the scene. Simulations update when parameters change.
+
+### Build and research your own optical system
+
+Open **Optics** and switch to **Advanced** to access the complete optical component inventory. Choose **Empty bench** to start from scratch, add sources and components, drag them into position, and enter dimensions and angles in the inspector. The fit control frames the setup, including millimetre-scale optics. Scroll to zoom and Shift-drag to pan. Use **Equations** to define geometry, a spatial refractive-index field, or parameter laws.
+
+The **NETRA PrivateView bench** preset supplies a 40 mm model waveguide with an injected 530 nm green beam, four editable output couplers, an absorbing end stop, a 4 mm pupil detector at 18 mm eye relief, and a separate world-facing detector. The initial 2D design is a starting point for investigating eye collection and outward leakage, with idealized coupler efficiencies supplied as adjustable parameters.
+
+Use **Optical research & sweeps** to vary an object's position, size, rotation, refractive index, absorption, coating, optical coupling, or other supported property. Select a primary and optional comparison detector to plot received power, spot width, angular spread, or hit count. Each completed sweep records its original setup and sampled results in the project. Export the measurements as CSV or apply a sample to the editable bench.
+
+Suggested NETRA study sequence:
+
+1. Sweep the pupil's X position across the proposed horizontal eyebox. Compare collection across the range.
+2. Sweep the pupil's Y position to vary eye relief. Rotate or reposition the world-side detector to sample other observation geometries.
+3. Sweep output deflection, extraction fraction, coating reflectance scale, and counter-directed leakage. These parameters are phenomenological inputs for comparing design sensitivity.
+4. Add angular filters, mirrors, absorbers, source polarization and polarizing beam splitters, and repeat the same measurement sequence. If investigating multiple light sources, select the source channel at each detector to measure its own contribution.
+5. Check convergence by increasing emitted ray count and lowering the ray power cutoff. Reduce the interaction limit or sampling density if the ray budget is reached and compare any changed results.
+
+Fresnel ghost tracing creates reflected branches with the averaged s/p dielectric power reflectance. The residual reflectance control scales subcritical interface reflection, while bulk absorption uses the Beer–Lambert exponential law. A positive coating thickness enables a lossless single-layer thin-film interference model. For example, a quarter-wave layer on glass can be investigated by sweeping its thickness and refractive index at 530 nm, using residual reflectance scale 1. Interfaces with evanescent fields inside the film fall back to the bare-interface model. The directional coupler is an approximate three-way power splitter with a user-defined deflection and opposite-direction leakage. The model does not resolve physical microstructure, coherent wavefronts between arbitrary components, two-dimensional pupil expansion, image legibility, or out-of-plane escape. Prototype measurements and optical engineering validation remain necessary for assessing real NETRA privacy and safety. See [Fresnel equations](https://www.rp-photonics.com/fresnel_equations.html), [thin-film coating design](https://www.comsol.com/blogs/modeling-thin-dielectric-films-in-optics) and [waveguide-based AR display design and challenges](https://link.springer.com/article/10.1186/s43593-023-00057-z).
 
 Save preserves the current project in browser storage on this computer. Export produces a JSON file that can be imported in another Lexpo session.
 
@@ -72,7 +90,7 @@ Reference materials for the new models and infrastructure include [gradient-inde
 
 ## Simulation model
 
-The Rust optical engine uses 2D geometric ray tracing, Snell's law, wavelength-dependent refractive indices, specular reflection, total internal reflection and approximate transmission loss. Explicit beam splitters branch into reflected and transmitted rays; ideal gratings generate directional orders, and polarizers track a linear polarization angle with Malus's law. The 3D optical view extrudes geometry to illustrate the same planar experiment. Wave-optics experiments use separate scalar analytical and numerical models in the Experiment library. Out-of-plane optics, vector electromagnetic wave propagation, coherent coupling between custom bench components, and arbitrary 3D materials are outside these models. Length and wavelength are shown in millimetres and nanometres.
+The Rust optical engine uses 2D geometric ray tracing, Snell's law, wavelength-dependent refractive indices, specular reflection, total internal reflection, bulk absorption and optional Fresnel reflection branches. Explicit beam splitters branch into reflected and transmitted rays; ideal gratings generate directional orders, and polarizers track a linear polarization angle with Malus's law. The 3D optical view extrudes geometry to illustrate the same planar experiment. Wave-optics experiments use separate scalar analytical and numerical models in the Experiment library. Out-of-plane optics, vector electromagnetic wave propagation, coherent coupling between custom bench components, and arbitrary 3D materials are outside these models. Length and wavelength are shown in millimetres and nanometres.
 
 The mechanics integration uses the fourth-order Runge–Kutta method and models drag in two dimensions. The spatial view shows the resulting planar trajectory in 3D. Mechanical quantities use SI units. Chemistry uses analytical concentration updates for idealized, well-mixed kinetic models, rather than molecular dynamics or a general chemical reaction predictor.
 

@@ -11,9 +11,21 @@ impl Vec2 {
     fn cross(self, b: Self) -> f64 { self.x * b.y - self.y * b.x }
     fn norm(self) -> f64 { self.dot(self).sqrt() }
     fn unit(self) -> Self { self.scale(1.0 / self.norm().max(1e-15)) }
+    fn rotate(self, radians: f64) -> Self {
+        let (s, c) = radians.sin_cos();
+        Self::new(self.x*c-self.y*s, self.x*s+self.y*c)
+    }
 }
 
-struct Surface { vertices: Vec<Vec2>, index: f64, dispersion: f64, loss: f64, mode: u8, parameter: f64, secondary: f64 }
+struct Surface { vertices: Vec<Vec2>, index: f64, dispersion: f64, loss: f64, mode: u8, parameter: f64, secondary: f64, extra: f64, coating: f64, film_index: f64, film_thickness: f64 }
+
+#[derive(Clone, Copy)]
+struct TraceSettings<'a> {
+    ambient: f64,
+    fresnel: bool,
+    min_power: f64,
+    field: Option<&'a IndexField>,
+}
 impl Surface {
     fn contains(&self, p: Vec2) -> bool {
         let mut inside = false;
@@ -70,13 +82,42 @@ fn direction_derivative(surfaces: &[Surface], field: &IndexField, p: Vec2, direc
     gradient.sub(direction.scale(direction.dot(gradient))).scale(1.0 / field.value(p,ambient))
 }
 
+fn dielectric_reflectance(n1: f64, n2: f64, cos_i: f64, cos_t: f64, wavelength: f64,
+                          surface: &Surface, fresnel: bool) -> f64 {
+    let coefficients = |a: f64, b: f64, ca: f64, cb: f64| {
+        ((a*ca-b*cb)/(a*ca+b*cb).max(1e-15), (b*ca-a*cb)/(b*ca+a*cb).max(1e-15))
+    };
+    let (rs, rp) = coefficients(n1,n2,cos_i,cos_t);
+    if surface.film_thickness > 0.0 {
+        let nf = surface.film_index;
+        let cos_f_squared = 1.0-(n1/nf).powi(2)*(1.0-cos_i*cos_i);
+        if cos_f_squared > 0.0 {
+            let cos_f = cos_f_squared.sqrt();
+            let (s01,p01) = coefficients(n1,nf,cos_i,cos_f);
+            let (s12,p12) = coefficients(nf,n2,cos_f,cos_t);
+            let phase = 4.0*std::f64::consts::PI*nf*surface.film_thickness*cos_f/wavelength;
+            let film = |a: f64,b: f64| {
+                let cross = 2.0*a*b*phase.cos();
+                ((a*a+b*b+cross)/(1.0+(a*b).powi(2)+cross).max(1e-15)).clamp(0.0,1.0)
+            };
+            return (film(s01,s12)+film(p01,p12))*0.5;
+        }
+    }
+    if (n1-n2).abs() < 1e-12 { return 0.0; }
+    if fresnel || surface.film_thickness > 0.0 { return (rs*rs+rp*rp)*0.5; }
+    let r0 = ((n1-n2)/(n1+n2)).powi(2);
+    r0+(1.0-r0)*(1.0-cos_i).powi(5)
+}
+
 fn trace_ray(surfaces: &[Surface], mut p: Vec2, mut direction: Vec2, wavelength: f64,
-             mut intensity: f64, air: f64, bounces: usize, source: usize,
-             mut polarization: f64, budget: &mut usize, output: &mut String, field: Option<&IndexField>) {
+             mut intensity: f64, settings: TraceSettings<'_>, bounces: usize, source: usize,
+             mut polarization: f64, budget: &mut usize, output: &mut String) {
+    let air = settings.ambient;
+    let field = settings.field;
     let mut interaction = 0;
     let mut travelled = 0.0;
     while interaction <= bounces {
-        if intensity < 0.00001 { break; }
+        if intensity < settings.min_power { break; }
         if *budget == 0 { break; }
         *budget -= 1;
         let mut hit = None;
@@ -108,7 +149,12 @@ fn trace_ray(surfaces: &[Surface], mut p: Vec2, mut direction: Vec2, wavelength:
             }
         }
         let endpoint = p.add(path_direction.scale(distance));
-        writeln!(output, "{:.6} {:.6} {:.6} {:.6} {:.2} {:.6} {}", p.x, p.y, endpoint.x, endpoint.y, wavelength, intensity, source).expect("format ray");
+        // Beer–Lambert power attenuation along the path in a homogeneous material.
+        if let Some(material) = surfaces.iter().rev().find(|s| s.mode == 0 && s.contains(p)) {
+            intensity *= (-material.extra*distance).exp();
+        }
+        let hit_surface = hit.map_or(0, |(index, _)| index+1);
+        writeln!(output, "{:.6} {:.6} {:.6} {:.6} {:.3} {:.12} {} {}", p.x, p.y, endpoint.x, endpoint.y, wavelength, intensity, source, hit_surface).expect("format ray");
         let Some((index, mut normal)) = hit else {
             if field.is_some() {
                 p = endpoint;
@@ -128,9 +174,9 @@ fn trace_ray(surfaces: &[Surface], mut p: Vec2, mut direction: Vec2, wavelength:
             direction = reflect;
         } else if surface.mode == 3 {
             let reflected = intensity * surface.parameter * (1.0-surface.loss);
-            if interaction < bounces && reflected >= 0.00001 {
+            if interaction < bounces && reflected >= settings.min_power {
                 trace_ray(surfaces, endpoint.add(reflect.scale(0.0002)), reflect, wavelength,
-                    reflected, air, bounces-interaction-1, source, polarization, budget, output, field);
+                    reflected, settings, bounces-interaction-1, source, polarization, budget, output);
             }
             intensity *= 1.0-surface.parameter;
         } else if surface.mode == 4 {
@@ -156,11 +202,47 @@ fn trace_ray(surfaces: &[Surface], mut p: Vec2, mut direction: Vec2, wavelength:
             if interaction < bounces {
                 for (outgoing, weight) in orders {
                     trace_ray(surfaces, endpoint.add(outgoing.scale(0.0002)), outgoing, wavelength,
-                        intensity*weight/total*(1.0-surface.loss), air, bounces-interaction-1,
-                        source, polarization, budget, output, field);
+                        intensity*weight/total*(1.0-surface.loss), settings, bounces-interaction-1,
+                        source, polarization, budget, output);
                 }
             }
             break;
+        } else if surface.mode == 8 {
+            // Phenomenological coupler: desired, counter-directed and through branches.
+            let outgoing = direction.rotate(surface.secondary.to_radians());
+            for (branch, fraction) in [(outgoing, surface.parameter), (outgoing.scale(-1.0), surface.extra)] {
+                if interaction < bounces && intensity*fraction*(1.0-surface.loss) >= settings.min_power {
+                    trace_ray(surfaces, endpoint.add(branch.scale(0.0002)), branch, wavelength,
+                        intensity*fraction*(1.0-surface.loss), settings, bounces-interaction-1, source, polarization, budget, output);
+                }
+            }
+            intensity *= (1.0-surface.parameter-surface.extra).max(0.0);
+        } else if surface.mode == 9 {
+            if cos_i.clamp(0.0, 1.0).acos().to_degrees() > surface.parameter {
+                intensity *= surface.secondary;
+            }
+        } else if surface.mode == 10 {
+            if polarization >= 0.0 { polarization = (polarization+surface.parameter).rem_euclid(180.0); }
+        } else if surface.mode == 11 {
+            intensity *= surface.parameter;
+        } else if surface.mode == 12 {
+            let transmission = if polarization < 0.0 { 0.5 } else {
+                ((surface.parameter-polarization).to_radians()).cos().powi(2)
+            };
+            if interaction < bounces && intensity*(1.0-transmission)*(1.0-surface.loss) >= settings.min_power {
+                trace_ray(surfaces, endpoint.add(reflect.scale(0.0002)), reflect, wavelength,
+                    intensity*(1.0-transmission)*(1.0-surface.loss), settings, bounces-interaction-1,
+                    source, (surface.parameter+90.0).rem_euclid(180.0), budget, output);
+            }
+            intensity *= transmission;
+            polarization = surface.parameter;
+        } else if surface.mode == 13 {
+            // Ideal thin lens in the paraxial slope approximation.
+            let tangent = Vec2::new(-normal.y, normal.x);
+            let center = surface.vertices[0].add(surface.vertices[surface.vertices.len()-1]).scale(0.5);
+            let height = endpoint.sub(center).dot(tangent);
+            let slope = direction.dot(tangent)/cos_i.max(1e-9) - height/surface.parameter;
+            direction = normal.scale(-1.0).add(tangent.scale(slope)).unit();
         } else {
             let before = endpoint.sub(direction.scale(0.0002));
             let after = endpoint.add(direction.scale(0.0002));
@@ -171,10 +253,15 @@ fn trace_ray(surfaces: &[Surface], mut p: Vec2, mut direction: Vec2, wavelength:
             if discriminant < 0.0 {
                 direction = reflect;
             } else {
-                direction = direction.scale(ratio).add(normal.scale(ratio*cos_i - discriminant.sqrt())).unit();
-                // Schlick approximation for interface transmission. Reflected branches are omitted.
-                let r0 = ((n1-n2)/(n1+n2)).powi(2);
-                intensity *= 1.0 - (r0 + (1.0-r0)*(1.0-cos_i).powi(5));
+                let cos_t = discriminant.sqrt();
+                direction = direction.scale(ratio).add(normal.scale(ratio*cos_i - cos_t)).unit();
+                let reflectance = dielectric_reflectance(n1,n2,cos_i,cos_t,wavelength,surface,settings.fresnel)*surface.coating;
+                if settings.fresnel && interaction < bounces && intensity*reflectance*(1.0-surface.loss) >= settings.min_power {
+                    trace_ray(surfaces, endpoint.add(reflect.scale(0.0002)), reflect, wavelength,
+                        intensity*reflectance*(1.0-surface.loss), settings, bounces-interaction-1,
+                        source, polarization, budget, output);
+                }
+                intensity *= 1.0-reflectance.clamp(0.0, 1.0);
             }
         }
         intensity *= 1.0 - surface.loss;
@@ -190,6 +277,8 @@ fn optics(lines: std::str::Lines<'_>, output: &mut String) -> Result<(), String>
     let mut ambient = 1.000293;
     let mut bounces = 16;
     let mut field = None;
+    let mut fresnel = false;
+    let mut min_power = 0.00001;
     for line in lines {
         let mut fields = line.split_whitespace();
         let kind = fields.next().unwrap_or("");
@@ -197,6 +286,7 @@ fn optics(lines: std::str::Lines<'_>, output: &mut String) -> Result<(), String>
         if values.iter().any(|v| !v.is_finite()) { return Err("non-finite input".into()); }
         match kind {
             "ENV" if values.len() == 2 => { ambient = values[0]; bounces = values[1] as usize; }
+            "ENV" if values.len() == 4 => { ambient = values[0]; bounces = values[1] as usize; fresnel = values[2] != 0.0; min_power = values[3]; }
             "FIELD" if values.len() >= 11 => {
                 let nx = values[4] as usize;
                 let ny = values[5] as usize;
@@ -207,7 +297,15 @@ fn optics(lines: std::str::Lines<'_>, output: &mut String) -> Result<(), String>
             }
             "SURFACE" if values.len() >= 10 && (values.len()-6)%2 == 0 => {
                 let vertices = values[6..].chunks_exact(2).map(|v| Vec2::new(v[0], v[1])).collect();
-                surfaces.push(Surface { mode: values[0] as u8, index: values[1], dispersion: values[2], loss: values[3], parameter: values[4], secondary: values[5], vertices });
+                surfaces.push(Surface { mode: values[0] as u8, index: values[1], dispersion: values[2], loss: values[3], parameter: values[4], secondary: values[5], extra: 0.0, coating: 1.0, film_index: 1.38, film_thickness: 0.0, vertices });
+            }
+            "SURFACE2" if values.len() >= 12 && (values.len()-8)%2 == 0 => {
+                let vertices = values[8..].chunks_exact(2).map(|v| Vec2::new(v[0], v[1])).collect();
+                surfaces.push(Surface { mode: values[0] as u8, index: values[1], dispersion: values[2], loss: values[3], parameter: values[4], secondary: values[5], extra: values[6], coating: values[7], film_index: 1.38, film_thickness: 0.0, vertices });
+            }
+            "SURFACE3" if values.len() >= 14 && (values.len()-10)%2 == 0 => {
+                let vertices = values[10..].chunks_exact(2).map(|v| Vec2::new(v[0], v[1])).collect();
+                surfaces.push(Surface { mode: values[0] as u8, index: values[1], dispersion: values[2], loss: values[3], parameter: values[4], secondary: values[5], extra: values[6], coating: values[7], film_index: values[8], film_thickness: values[9], vertices });
             }
             "RAY" if values.len() == 8 => rays.push(values),
             "" => (),
@@ -215,10 +313,12 @@ fn optics(lines: std::str::Lines<'_>, output: &mut String) -> Result<(), String>
         }
     }
     let mut budget = 60000;
+    let settings = TraceSettings { ambient, fresnel, min_power, field: field.as_ref() };
     for ray in rays {
-        trace_ray(&surfaces, Vec2::new(ray[0],ray[1]), Vec2::new(ray[2],ray[3]).unit(), ray[4], ray[5], ambient, bounces, ray[6] as usize, ray[7], &mut budget, output, field.as_ref());
+        trace_ray(&surfaces, Vec2::new(ray[0],ray[1]), Vec2::new(ray[2],ray[3]).unit(), ray[4], ray[5], settings, bounces, ray[6] as usize, ray[7], &mut budget, output);
         if budget == 0 { break; }
     }
+    if budget == 0 { output.push_str("-1\n"); }
     Ok(())
 }
 
@@ -271,6 +371,67 @@ pub fn run(input: &str) -> Result<String, String> {
         _ => return Err("unknown simulation".into()),
     }
     Ok(output)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::run;
+
+    fn detector_power(output: &str, surface: usize) -> f64 {
+        output.lines().filter_map(|line| {
+            let row: Vec<f64> = line.split_whitespace().map(|v| v.parse().unwrap()).collect();
+            (row.len() == 8 && row[7] == surface as f64).then(|| row[5])
+        }).sum()
+    }
+
+    #[test]
+    fn directional_coupler_conserves_power() {
+        let output = run("OPTICS\nENV 1 16 0 0.000000001\n\
+            SURFACE2 8 1 0 0 0.6 90 0.005 1 0 -5 0 5\n\
+            SURFACE 2 1 0 0 0 1 -20 59 20 59 20 61 -20 61\n\
+            SURFACE 2 1 0 0 0 1 -20 -61 20 -61 20 -59 -20 -59\n\
+            SURFACE 2 1 0 0 0 1 59 -20 61 -20 61 20 59 20\n\
+            RAY -50 0 1 0 530 1 1 -1").unwrap();
+        for (surface, expected) in [(2, 0.6), (3, 0.005), (4, 0.395)] {
+            assert!((detector_power(&output, surface) - expected).abs() < 1e-9);
+        }
+    }
+
+    #[test]
+    fn fresnel_slab_accounts_for_reflected_and_transmitted_rays() {
+        let output = run("OPTICS\nENV 1 32 1 0.000000001\n\
+            SURFACE2 0 1.5 0 0 0 1 0 1 -10 -20 10 -20 10 20 -10 20\n\
+            SURFACE 2 1 0 0 0 1 -61 -20 -59 -20 -59 20 -61 20\n\
+            SURFACE 2 1 0 0 0 1 59 -20 61 -20 61 20 59 20\n\
+            RAY -50 0 1 0 530 1 1 -1").unwrap();
+        let reflected = detector_power(&output, 2);
+        let transmitted = detector_power(&output, 3);
+        assert!((reflected - 2.0*0.04/(1.0+0.04)).abs() < 1e-8);
+        assert!((reflected + transmitted - 1.0).abs() < 1e-8);
+    }
+
+    #[test]
+    fn bulk_absorption_scales_with_path_length() {
+        let output = run("OPTICS\nENV 1 16 0 0.000000001\n\
+            SURFACE2 0 1 0 0 0 1 0.1 1 -5 -20 5 -20 5 20 -5 20\n\
+            SURFACE 2 1 0 0 0 1 59 -20 61 -20 61 20 59 20\n\
+            RAY -50 0 1 0 530 1 1 -1").unwrap();
+        assert!((detector_power(&output, 2) - (-1.0_f64).exp()).abs() < 1e-5);
+    }
+
+    #[test]
+    fn quarter_wave_coating_suppresses_normal_reflection() {
+        let film = 1.5_f64.sqrt();
+        let thickness = 530.0/(4.0*film);
+        let input = format!("OPTICS\nENV 1 16 1 0.000000001\n\
+            SURFACE3 0 1.5 0 0 0 1 0 1 {film} {thickness} -10 -20 10 -20 10 20 -10 20\n\
+            SURFACE 2 1 0 0 0 1 -61 -20 -59 -20 -59 20 -61 20\n\
+            SURFACE 2 1 0 0 0 1 59 -20 61 -20 61 20 59 20\n\
+            RAY -50 0 1 0 530 1 1 -1");
+        let output = run(&input).unwrap();
+        assert!(detector_power(&output, 2) < 1e-9);
+        assert!((detector_power(&output, 3)-1.0).abs() < 1e-9);
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
