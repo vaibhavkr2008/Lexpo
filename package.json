@@ -1,0 +1,14 @@
+{
+  "name": "lexpo-browser",
+  "private": true,
+  "version": "0.3.0",
+  "scripts": {
+    "bundle:auth": "esbuild client/cloud-client.js --bundle --format=esm --platform=browser --target=es2022 --outfile=web/cloud-client.js"
+  },
+  "dependencies": {
+    "@neon/neon-js": "0.10.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

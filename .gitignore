@@ -5,3 +5,6 @@
 /web/ruffle/
 /site-build/
 /.pages-cache/
+/node_modules/
+/web/cloud-client.js
+/.lexpo-oauth-private.json

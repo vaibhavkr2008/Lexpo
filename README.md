@@ -14,7 +14,7 @@ Lexpo builds its Rust engine and opens the workspace at `http://127.0.0.1:8118`.
 
 To build the static edition locally, install the Rust `wasm32-unknown-unknown` target and run `python build_pages.py`. The build produces `site-build/`, which includes the browser runtime and cached simulation assets. The GitHub Pages workflow builds and deploys this directory on pushes to `main`.
 
-## Experiments available in version 0.2
+## Experiments available in version 0.3
 
 | Workspace | Capabilities |
 | --- | --- |
@@ -30,6 +30,31 @@ To build the static edition locally, install the Rust `wasm32-unknown-unknown` t
 Select an element on the optical bench or in the object list to edit its properties. Custom lenses use two editable signed parabolic surface profiles, and custom polygons accept arbitrary vertex pairs. The bench also includes beam splitters, transmission filters, linear polarizers, curved mirrors, ray-grating orders and waveguides. Use 2D mode to move the elements and 3D mode to orbit the scene. Simulations update when parameters change.
 
 Save preserves the current project in browser storage on this computer. Export produces a JSON file that can be imported in another Lexpo session.
+
+### Easy and Advanced interfaces
+
+Easy mode shows student-friendly sliders, instructions, starter equipment and experiments with the same underlying numerical models. Advanced mode exposes the entire component library, numerical settings, equation controls and instrument measurements. Switch modes at any time without resetting the current experiment.
+
+### Equation workbench
+
+Open **Equations** in Advanced mode or use the **ƒx** control beside a numerical parameter. For example:
+
+- Link a source's rotation to `base + 15*sin(2*pi*t)` and animate the equation clock.
+- Link the lens position to `base + speed*t`, with `speed = 20` in the shared variables.
+- Define a custom lens using `-w-25*(1-u^2)` and `w+15*(1-u^2)` for its two local surfaces.
+- Generate an arbitrary closed polygon using `w*cos(u)` and `h*sin(u)` for local x and y over 0 to 2*pi.
+- Enable a graded-index field with `1.42 - 0.14*v^2` or `1.35 + 0.16*v` and observe curved ray paths. The index is sampled on a two-dimensional grid and interpolated by the Rust ray engine, which integrates the geometric-optics ray equation. The field has an adjustable taper to the ambient index at its boundary.
+- Define acceleration laws such as `dragx - 0.8*x` and `-gravity + dragy` for custom motion, or specify a chemical rate law such as `k*a*b`.
+
+Equation bindings run in list order using the base project values and previously evaluated aliases such as `object_2_angle` and `mechanics_speed`. Lengths in the optical bench are millimetres, and time is seconds. Formulas are evaluated by a restricted mathematical-expression interpreter, not arbitrary executable code. The solver uses finite grids and integration steps, so high-gradient index fields, sharp geometry and stiff dynamics require checking numerical convergence. The ray model remains two-dimensional, even with the 3D scene view.
+
+Select a detector to view relative received power, hit count, spot centroid and RMS spot width. The measurements use weighted geometric ray impacts; they do not model optical phase or sensor electronics. Export its hits and wavelengths as CSV.
+
+### Named projects and accounts
+
+Projects can be saved, opened, renamed, duplicated as a copy, or removed in the project manager. Local storage stays on the device. Online projects use a Neon database with per-user Row-Level Security, and its authentication client runs in the browser. Email accounts require verification. GitHub sign-in uses a GitHub OAuth provider registered in Neon Auth; the OAuth client secret belongs in the provider's server-side settings and is never included in the Pages site. The schema is available in `database/schema.sql`.
+
+Reference materials for the new models and infrastructure include [gradient-index ray propagation](https://www.mdpi.com/2673-3269/7/4/55), the [Neon Data API security model](https://neon.com/docs/data-api/access-control), and [GitHub's OAuth authorization flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps).
 
 ## Simulation model
 

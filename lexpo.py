@@ -63,6 +63,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         routes = {"/api/optics": optics, "/api/mechanics": mechanics,
                   "/api/formula": formula, "/api/chemistry": chemistry,
+                  "/api/equations": science.resolve_equations,
                   "/api/experiment": experiments.run_experiment, "/api/sweep": experiments.sweep,
                   "/api/phet/download": lambda data:phet_library.download(data.get('id')),
                   "/api/phet/launch-java": lambda data:phet_library.launch_java(data.get('id'))}

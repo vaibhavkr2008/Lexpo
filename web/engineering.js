@@ -5,7 +5,7 @@ let detectorCanvas = null;
 const tiers = ['','Foundations','Intermediate','Advanced optics','Research optics','Engineering'];
 
 function labState() {
-  if (!project.experiments) project.experiments = { id:'netra', values:{}, noise:0, seed:1 };
+  if (!project.experiments) project.experiments = { id:uiLevel==='easy'?'1-2':'netra', values:{}, noise:0, seed:1 };
   return project.experiments;
 }
 function labItem() { return labCatalog.find(e=>e.id===labState().id); }
@@ -39,14 +39,14 @@ function renderLabInspector(){
   const state=labState();$('workspace-name').textContent=item.name;
   let content=`<div class="lab-model">${escape(item.model)}</div>${section('Parameters')}${item.params.map(p=>labParameter(p,state)).join('')}`;
   content+=`<details class="lab-detail" open><summary>Instruments</summary><p>${escape(item.equipment||'')}</p>${field('noise','Relative noise',state.noise,{min:0,max:.25,step:.001})}${field('seed','Noise seed',state.seed,{min:1,max:999999,step:1})}</details>`;
-  content+=`<details class="lab-detail"><summary>Method and expected behavior</summary><p>${escape(item.description||'')}</p><p>${escape(item.method||item.principle||'')}</p>${item.expected?`<p>${escape(item.expected)}</p>`:''}</details><details class="lab-detail"><summary>Model assumptions</summary><p>${escape(item.note)}</p></details>`;
+  content+=`<details class="lab-detail" ${uiLevel==='easy'?'open':''}><summary>Method and expected behavior</summary><p>${escape(item.description||'')}</p><p>${escape(item.method||item.principle||'')}</p>${item.expected?`<p>${escape(item.expected)}</p>`:''}</details><details class="lab-detail"><summary>Model assumptions</summary><p>${escape(item.note)}</p></details>`;
   const conf=state.sweep||{parameter:item.params[0].key,start:item.params[0].min,end:item.params[0].max,count:21,metric:0};state.sweep=conf;
   content+=`<details class="lab-detail" id="sweep-section"><summary>Parameter sweep</summary><div class="field wide"><label>Vary parameter</label><select id="sweep-param">${item.params.map(p=>`<option value="${p.key}" ${p.key===conf.parameter?'selected':''}>${escape(p.label)}</option>`).join('')}</select></div><div id="sweep-range"></div><div class="field wide"><label>Measure output</label><select id="sweep-metric">${(labResult?.metrics||[{}]).map((m,i)=>`<option value="${i}" ${i===conf.metric?'selected':''}>${escape(m.label||'First output')}</option>`).join('')}</select></div><button class="field-button" id="run-sweep">Run sweep</button></details><button class="field-button" id="export-measurements">Export measurements (CSV)</button><button class="field-button" id="reset-lab-values">Reset parameters</button>`;
   $('inspector').innerHTML=`<div class="inspector-content lab-inspector">${content}</div>`;
   $('inspector').querySelectorAll('[data-field]').forEach(input=>input.oninput=()=>{if(input.value===''||!input.validity.valid)return;const key=input.dataset.field;const value=Number(input.value);if(key==='noise'||key==='seed')state[key]=value;else state.values[key]=value;labSweep=false;schedule();});
   const range=()=>{const p=item.params.find(p=>p.key===conf.parameter)||item.params[0];$('sweep-range').innerHTML=field('start','Start',conf.start,{min:p.min,max:p.max,step:'any'})+field('end','End',conf.end,{min:p.min,max:p.max,step:'any'})+field('count','Samples',conf.count,{min:2,max:100,step:1});$('sweep-range').querySelectorAll('[data-field]').forEach(input=>input.oninput=()=>{if(input.validity.valid&&input.value!=='')conf[input.dataset.field]=Number(input.value);});};range();
   $('sweep-param').onchange=e=>{conf.parameter=e.target.value;const p=item.params.find(p=>p.key===conf.parameter);conf.start=p.min;conf.end=p.max;range();};$('sweep-metric').onchange=e=>conf.metric=Number(e.target.value);$('run-sweep').onclick=runLabSweep;
-  $('export-measurements').onclick=exportLabCSV;$('reset-lab-values').onclick=()=>{state.values=Object.fromEntries(item.params.map(p=>[p.key,p.default]));state.sweep=null;labSweep=false;renderLabInspector();schedule();};
+  enhanceInspector($('inspector'),state.values,true);$('export-measurements').onclick=exportLabCSV;$('reset-lab-values').onclick=()=>{state.values=Object.fromEntries(item.params.map(p=>[p.key,p.default]));state.sweep=null;labSweep=false;renderLabInspector();schedule();};
 }
 function updateLabViewTabs(){
   const item=labItem(),b=$('view-tabs').querySelector('[data-view="3d"]');$('view-tabs').querySelector('[data-view="2d"]').textContent='Plot';b.textContent=item?.id==='netra'?'Geometry':'Detector';b.hidden=!(labResult?.image||item?.id==='netra');
@@ -56,12 +56,12 @@ function updateLabViewTabs(){
 function updateSweepMetrics(){const control=$('sweep-metric');if(!control||labSweep)return;const old=labState().sweep?.metric||0;control.innerHTML=labResult.metrics.map((m,i)=>`<option value="${i}" ${i===old?'selected':''}>${escape(m.label)}</option>`).join('');}
 async function simulateLab(version){
   try{const wasEmpty=!labCatalog.length;await loadLabCatalog();if(requestId!==version||project.mode!=='experiments')return;if(wasEmpty){renderLabLibrary();renderLabInspector();}
-    const state=labState();const response=await lexpoApi('/api/experiment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});const output=await response.json();if(requestId!==version||project.mode!=='experiments')return;if(!response.ok)throw Error(output.error||'Experiment failed');labResult=output;labSweep=false;detectorCanvas=null;updateSweepMetrics();updateLabViewTabs();$('simulation-state').textContent='';$('status').textContent='';renderLabMetrics();draw();
+    const scene=await resolveScene(version);if(!scene||version!==requestId)return;const state=scene.experiments||labState();const response=await lexpoApi('/api/experiment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});const output=await response.json();if(requestId!==version||project.mode!=='experiments')return;if(!response.ok)throw Error(output.error||'Experiment failed');labResult=output;labSweep=false;detectorCanvas=null;updateSweepMetrics();updateLabViewTabs();$('simulation-state').textContent='';$('status').textContent='';renderLabMetrics();draw();
   }catch(error){if(requestId!==version)return;$('simulation-state').textContent='Check parameters';$('status').textContent=error.message;notify(error.message,true);}
 }
 async function runLabSweep(){
   if(!labItem())return;const version=++requestId, state=labState();$('simulation-state').textContent='Sweeping…';
-  try { const response=await lexpoApi('/api/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:state.id,values:state.values,...state.sweep})});const out=await response.json();if(requestId!==version||project.mode!=='experiments')return;if(!response.ok)throw Error(out.error||'Sweep failed');labSweep=true;labResult=out;setView('2d');renderLabMetrics();draw();$('simulation-state').textContent='Sweep complete'; }catch(error){$('simulation-state').textContent='Check sweep';notify(error.message,true);}
+  try { const scene=await resolveScene(version);if(!scene||version!==requestId)return; const values=scene.experiments?.values||state.values;const response=await lexpoApi('/api/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:state.id,values,...state.sweep})});const out=await response.json();if(requestId!==version||project.mode!=='experiments')return;if(!response.ok)throw Error(out.error||'Sweep failed');labSweep=true;labResult=out;setView('2d');renderLabMetrics();draw();$('simulation-state').textContent='Sweep complete'; }catch(error){$('simulation-state').textContent='Check sweep';notify(error.message,true);}
 }
 function exportLabCSV(){
   if(!labResult?.series?.length)return notify('Run an experiment first.',true);

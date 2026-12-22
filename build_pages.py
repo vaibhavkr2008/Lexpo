@@ -65,6 +65,12 @@ def ruffle_assets():
 def main():
     cargo = shutil.which('cargo') or str(Path.home()/'.cargo'/'bin'/('cargo.exe' if os.name == 'nt' else 'cargo'))
     subprocess.run([cargo,'build','--lib','--release','--target','wasm32-unknown-unknown','--locked'],cwd=ROOT,check=True)
+    npm = shutil.which('npm.cmd' if os.name == 'nt' else 'npm')
+    if not npm:
+        raise RuntimeError('npm is required to build the browser account client.')
+    if not (ROOT/'node_modules'/'@neon'/'neon-js').is_dir():
+        subprocess.run([npm,'ci','--no-audit','--no-fund'],cwd=ROOT,check=True)
+    subprocess.run([npm,'run','bundle:auth'],cwd=ROOT,check=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         py_future = pool.submit(pyodide_assets)
         ruffle_future = pool.submit(ruffle_assets)

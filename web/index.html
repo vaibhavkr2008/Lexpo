@@ -17,7 +17,8 @@
       <button data-mode="math">Mathematics</button>
       <button data-mode="phet">PhET</button>
     </nav>
-    <div class="top-actions"><button id="save" class="small-button" title="Save project to this computer">Save</button><button id="export" class="small-button" title="Export project file">Export</button><button id="import" class="icon-button" title="Open a project file">↥</button><input hidden type="file" id="file" accept=".json,application/json"></div>
+    <div id="difficulty" class="difficulty" role="group" aria-label="Interface mode"><button data-level="easy" aria-pressed="true">Easy</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+    <div class="top-actions"><button id="open-equations" class="small-button advanced-only" title="Equation workbench">ƒx Equations</button><button id="open-projects" class="small-button" title="Manage experiments">Projects</button><button id="save" class="small-button" title="Save current experiment">Save</button><button id="export" class="small-button advanced-only" title="Export project file">Export</button><button id="import" class="icon-button advanced-only" title="Open a project file">↥</button><button id="account-button" class="small-button" title="Manage your account">Sign in</button><input hidden type="file" id="file" accept=".json,application/json"></div>
   </header>
   <main class="workbench">
     <aside class="sidebar left-panel">
@@ -33,16 +34,21 @@
         <div class="view-hint" id="view-hint">Drag objects to reposition · Scroll to zoom</div>
         <div class="scale" id="scale"><i></i> 100 mm</div>
       </div>
+      <div id="equation-strip" class="equation-strip advanced-only" hidden><span id="equation-count"></span><button id="equation-play" class="small-button">Animate</button><button id="equation-reset" class="icon-button" title="Reset equation time">↻</button><label for="equation-time" class="sr-only">Equation time</label><input type="range" id="equation-time" min="0" max="10" step=".05" value="0"><label class="equation-clock"><input id="equation-clock" type="number" min="0" max="10" step=".05" value="0" aria-label="Equation time in seconds"> s</label></div>
       <div class="playbar"><div class="play-actions"><button id="play" class="primary-button">▶ <span>Run simulation</span></button><button id="stop" class="icon-button" title="Reset playback">■</button><span class="line-divider"></span><span id="simulation-state" class="state">Ready</span></div><div class="play-data" id="play-data"></div></div>
       <div class="results" id="results"></div>
     </section>
     <aside class="sidebar right-panel"><div class="panel-heading"><span class="eyebrow">INSPECTOR</span><span id="inspector-count" class="counter"></span></div><div id="inspector"></div><div class="right-bottom" id="environment"></div></aside>
   </main>
-  <footer><span>Lexpo 0.2.0</span><span id="status" role="status"></span></footer>
+  <footer><span>Lexpo 0.3.0</span><span id="status" role="status"></span></footer>
   <div id="toast" role="status"></div>
+  <dialog id="equation-dialog" class="workbench-dialog"></dialog>
+  <dialog id="projects-dialog" class="workbench-dialog"></dialog>
   <script src="runtime.js"></script>
   <script src="engineering.js"></script>
   <script src="phet.js"></script>
+  <script src="workbench.js"></script>
+  <script src="projects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

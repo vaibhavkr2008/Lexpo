@@ -54,6 +54,7 @@ def browser_dispatch(path, payload):
     elif path == '/api/mechanics': result = science.mechanics(data, rust_rows)
     elif path == '/api/formula': result = science.formula(data)
     elif path == '/api/chemistry': result = science.chemistry(data)
+    elif path == '/api/equations': result = science.resolve_equations(data)
     elif path == '/api/experiments': result = experiments.catalog()
     elif path == '/api/experiment': result = experiments.run_experiment(data)
     elif path == '/api/sweep': result = experiments.sweep(data)
