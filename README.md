@@ -1,8 +1,14 @@
 # Lexpo
 
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Contributor checks](https://github.com/vaibhavkr2008/Lexpo/actions/workflows/checks.yml/badge.svg)](https://github.com/vaibhavkr2008/Lexpo/actions/workflows/checks.yml)
+[![Deploy GitHub Pages](https://github.com/vaibhavkr2008/Lexpo/actions/workflows/pages.yml/badge.svg)](https://github.com/vaibhavkr2008/Lexpo/actions/workflows/pages.yml)
+
 Lexpo is a local, browser-based experimental laboratory. The application runs on your own computer with a Rust simulation engine and a Python mathematical and numerical engine. The built-in laboratory runs offline. The PhET library also supports cached offline simulations.
 
 The [GitHub Pages edition](https://vaibhavkr2008.github.io/Lexpo/) runs the same Rust engine using WebAssembly and the same Python experiment models using Pyodide, with calculations in a browser worker. It includes the full experiment library and original PhET simulation files. Desktop Java simulations are downloadable from the hosted edition; where available, PhET's browser-based Java player can also be opened.
+
+**[Open Lexpo](https://vaibhavkr2008.github.io/Lexpo/)** · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/vaibhavkr2008/Lexpo/issues/new/choose) · [Join the discussion](https://github.com/vaibhavkr2008/Lexpo/discussions)
 
 ## Run locally
 
@@ -60,7 +66,7 @@ The bench uses ideal aqueous charge and component balances, acid dissociation co
 
 ### Named projects and accounts
 
-Projects can be saved, opened, renamed, duplicated as a copy, or removed in the project manager. Local storage stays on the device. Online projects use a Neon database with per-user Row-Level Security, and its authentication client runs in the browser. Email accounts require verification. GitHub sign-in uses a GitHub OAuth provider registered in Neon Auth; the OAuth client secret belongs in the provider's server-side settings and is never included in the Pages site. The schema is available in `database/schema.sql`.
+Projects can be saved, opened, renamed, duplicated as a copy, or removed in the project manager. Local storage stays on the device. Online projects use a Neon database with per-user Row-Level Security, and its authentication client runs in the browser. Email accounts require verification. GitHub sign-in requires an OAuth provider registered in Neon Auth, and its registration for the hosted instance remains pending. OAuth client secrets belong in the provider's server-side settings. The schema is available in `database/schema.sql`.
 
 Reference materials for the new models and infrastructure include [gradient-index ray propagation](https://www.mdpi.com/2673-3269/7/4/55), the [Neon Data API security model](https://neon.com/docs/data-api/access-control), and [GitHub's OAuth authorization flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps).
 
@@ -93,3 +99,9 @@ The original regular HTML simulation files are used unmodified under PhET's [non
 - `labchem.py` — configurable aqueous laboratory, solution chemistry, instruments and bench operations.
 - `phet_library.py` — official simulation cache and Java launching.
 - `web/` — interactive desktop-style interface and canvas visualization.
+
+## Community and licensing
+
+Contributions from anyone interested in science, engineering or education are welcome. Start with the [contribution guide](CONTRIBUTING.md), browse [issues](https://github.com/vaibhavkr2008/Lexpo/issues), or share experiment ideas in [discussions](https://github.com/vaibhavkr2008/Lexpo/discussions). Review the [code of conduct](CODE_OF_CONDUCT.md), [data and privacy information](PRIVACY.md), and report vulnerabilities privately using the [security policy](SECURITY.md).
+
+Lexpo's original software is open source under the [MIT License](LICENSE). Third-party runtimes, PhET simulations and contributed educational material have their own license terms, listed in [Third-party notices](THIRD_PARTY_NOTICES.md). To cite Lexpo in research or teaching, see [CITATION.cff](CITATION.cff).

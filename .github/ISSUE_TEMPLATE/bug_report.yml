@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in Lexpo
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For security vulnerabilities, use [private reporting](https://github.com/vaibhavkr2008/Lexpo/security/advisories/new).
+  - type: dropdown
+    id: workspace
+    attributes:
+      label: Workspace
+      options:
+        - Optics
+        - Chemistry laboratory
+        - Reaction kinetics
+        - Mechanics
+        - Mathematics and equations
+        - Experiments and engineering
+        - PhET
+        - Accounts and projects
+        - Installation or deployment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the expected behavior and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the experiment, equipment, parameters and actions where relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Lexpo version, operating system, browser and whether you use the hosted or local edition.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Screenshots, sample projects, measurements or relevant error messages. Remove credentials and private data before sharing.

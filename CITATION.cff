@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Lexpo in research, teaching or a publication, please cite the software."
+title: Lexpo
+type: software
+authors:
+  - name: Lexpo contributors
+repository-code: https://github.com/vaibhavkr2008/Lexpo
+url: https://vaibhavkr2008.github.io/Lexpo/
+license: MIT
+keywords:
+  - virtual laboratory
+  - scientific simulation
+  - optics
+  - chemistry
+  - physics

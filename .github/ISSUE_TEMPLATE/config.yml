@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and scientific discussions
+    url: https://github.com/vaibhavkr2008/Lexpo/discussions
+    about: Ask for help, share experiments, and discuss ideas with the community.
+  - name: Private security report
+    url: https://github.com/vaibhavkr2008/Lexpo/security/advisories/new
+    about: Report security vulnerabilities privately to the maintainers.

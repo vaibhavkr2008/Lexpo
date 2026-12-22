@@ -38,6 +38,9 @@ def pyodide_assets():
     get_file(PYODIDE_URL + 'pyodide-lock.json', directory / 'pyodide-lock.json')
     lock = json.loads((directory / 'pyodide-lock.json').read_text(encoding='utf-8'))
     numpy = lock['packages']['numpy']
+    python_version = lock['info']['python']
+    get_file(f'https://raw.githubusercontent.com/pyodide/pyodide/{PYODIDE_VERSION}/LICENSE', directory / 'LICENSE-pyodide')
+    get_file(f'https://raw.githubusercontent.com/python/cpython/v{python_version}/LICENSE', directory / 'LICENSE-cpython')
     files = [('pyodide.mjs', None), ('pyodide.asm.mjs', None), ('pyodide.asm.wasm', None),
              ('python_stdlib.zip', None), (numpy['file_name'], numpy.get('sha256'))]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -60,6 +63,21 @@ def ruffle_assets():
         tar.extractall(base, filter='data')
     archive.unlink()
     return base
+
+
+def copy_dependency_licenses(destination):
+    lock = json.loads((ROOT / 'package-lock.json').read_text(encoding='utf-8'))
+    for package, metadata in lock['packages'].items():
+        if not package or metadata.get('dev'):
+            continue
+        directory = ROOT / package
+        if not directory.is_dir():
+            continue
+        for source in directory.iterdir():
+            if source.is_file() and source.name.lower().startswith(('license', 'licence', 'copying', 'notice')):
+                target = destination / package / source.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
 
 
 def main():
@@ -94,6 +112,9 @@ def main():
     html.write_text(html.read_text(encoding='utf-8').replace('<meta charset="utf-8">','<meta charset="utf-8">\n  <meta name="lexpo-runtime" content="browser">'),encoding='utf-8')
     for name in ('science.py', 'experiments.py', 'labchem.py'):
         shutil.copy2(ROOT/name, DEST/name)
+    for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+        shutil.copy2(ROOT/name, DEST/name)
+    copy_dependency_licenses(DEST / 'licenses')
     shutil.copy2(ROOT/'target'/'wasm32-unknown-unknown'/'release'/'lexpo_engine.wasm',DEST/'lexpo_engine.wasm')
     shutil.copytree(pyodide, DEST/'pyodide')
     shutil.copytree(ruffle, DEST/'ruffle')
