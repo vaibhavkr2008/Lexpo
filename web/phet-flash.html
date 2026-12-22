@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legacy simulation – Lexpo</title><style>html,body,#player{margin:0;width:100%;height:100%;background:#000;color:#ddd;font:13px system-ui}ruffle-player{width:100%;height:100%}#message{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#message:empty{display:none}</style><script src="ruffle/package/ruffle.js"></script></head>
+<body><div id="player"></div><div id="message">Loading simulation…</div>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const message=document.getElementById('message');const id=new URLSearchParams(location.search).get('id');
+  if(!id||!/^[a-z0-9-]+$/.test(id)){message.textContent='Invalid simulation.';return;}
+  try {
+    const response=await fetch(`phet-cache/${id}.flash.json`);const parameters=response.ok?await response.json():{languageCode:'en',countryCode:'null'};
+    const ruffle=window.RufflePlayer.newest();const player=ruffle.createPlayer();document.getElementById('player').appendChild(player);
+    await player.ruffle().load({url:`phet-cache/${id}.swf`,parameters,autoplay:'on',allowScriptAccess:false});message.textContent='';
+  }catch(error){message.textContent='Legacy simulation could not load: '+error.message;}
+});
+</script></body></html>

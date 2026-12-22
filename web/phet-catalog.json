@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "alpha-decay",
+    "title": "Alpha Decay",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/alpha-decay",
+    "run": "https://phet.colorado.edu/sims/html/alpha-decay/latest/alpha-decay_en.html",
+    "download": "https://phet.colorado.edu/sims/html/alpha-decay/latest/alpha-decay_en.html"
+  },
+  {
+    "id": "atomic-interactions",
+    "title": "Atomic Interactions",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/atomic-interactions",
+    "run": "https://phet.colorado.edu/sims/html/atomic-interactions/latest/atomic-interactions_en.html",
+    "download": "https://phet.colorado.edu/sims/html/atomic-interactions/latest/atomic-interactions_en.html"
+  },
+  {
+    "id": "balancing-act",
+    "title": "Balancing Act",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/balancing-act",
+    "run": "https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_en.html",
+    "download": "https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_en.html"
+  },
+  {
+    "id": "balloons-and-buoyancy",
+    "title": "Balloons & Buoyancy",
+    "kind": "java-online",
+    "categories": [
+      "Work, Energy & Power",
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/balloons-and-buoyancy",
+    "run": "https://phet.colorado.edu/sims/cheerpj/ideal-gas/latest/ideal-gas.html?simulation=balloons-and-buoyancy",
+    "download": "https://phet.colorado.edu/sims/ideal-gas/balloons-and-buoyancy_en.jar"
+  },
+  {
+    "id": "balloons",
+    "title": "Balloons and Static Electricity",
+    "kind": "java",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/balloons",
+    "run": "https://phet.colorado.edu/sims/balloons/balloons_en.jar",
+    "download": "https://phet.colorado.edu/sims/balloons/balloons_en.jar"
+  },
+  {
+    "id": "balloons-and-static-electricity",
+    "title": "Balloons and Static Electricity",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+    "run": "https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_en.html",
+    "download": "https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_en.html"
+  },
+  {
+    "id": "band-structure",
+    "title": "Band Structure",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/band-structure",
+    "run": "https://phet.colorado.edu/sims/html/band-structure/latest/band-structure_en.html",
+    "download": "https://phet.colorado.edu/sims/html/band-structure/latest/band-structure_en.html"
+  },
+  {
+    "id": "battery-voltage",
+    "title": "Battery Voltage",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/battery-voltage",
+    "run": "https://phet.colorado.edu/sims/cheerpj/battery-voltage/latest/battery-voltage.html?simulation=battery-voltage",
+    "download": "https://phet.colorado.edu/sims/battery-voltage/battery-voltage_en.jar"
+  },
+  {
+    "id": "battery-resistor-circuit",
+    "title": "Battery-Resistor Circuit",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/battery-resistor-circuit",
+    "run": "https://phet.colorado.edu/sims/cheerpj/battery-resistor-circuit/latest/battery-resistor-circuit.html?simulation=battery-resistor-circuit",
+    "download": "https://phet.colorado.edu/sims/battery-resistor-circuit/battery-resistor-circuit_en.jar"
+  },
+  {
+    "id": "bending-light",
+    "title": "Bending Light",
+    "kind": "html5",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/bending-light",
+    "run": "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html",
+    "download": "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html"
+  },
+  {
+    "id": "beta-decay",
+    "title": "Beta Decay",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/beta-decay",
+    "run": "https://phet.colorado.edu/sims/html/beta-decay/latest/beta-decay_en.html",
+    "download": "https://phet.colorado.edu/sims/html/beta-decay/latest/beta-decay_en.html"
+  },
+  {
+    "id": "blackbody-spectrum",
+    "title": "Blackbody Spectrum",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/blackbody-spectrum",
+    "run": "https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_en.html",
+    "download": "https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_en.html"
+  },
+  {
+    "id": "bound-state-superposition",
+    "title": "Bound State Superposition",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/bound-state-superposition",
+    "run": "https://phet.colorado.edu/sims/html/bound-state-superposition/latest/bound-state-superposition_en.html",
+    "download": "https://phet.colorado.edu/sims/html/bound-state-superposition/latest/bound-state-superposition_en.html"
+  },
+  {
+    "id": "build-a-nucleus",
+    "title": "Build a Nucleus",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/build-a-nucleus",
+    "run": "https://phet.colorado.edu/sims/html/build-a-nucleus/latest/build-a-nucleus_en.html",
+    "download": "https://phet.colorado.edu/sims/html/build-a-nucleus/latest/build-a-nucleus_en.html"
+  },
+  {
+    "id": "build-an-atom",
+    "title": "Build an Atom",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/build-an-atom",
+    "run": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html",
+    "download": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html"
+  },
+  {
+    "id": "buoyancy",
+    "title": "Buoyancy",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/buoyancy",
+    "run": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_en.html",
+    "download": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_en.html"
+  },
+  {
+    "id": "buoyancy-basics",
+    "title": "Buoyancy: Basics",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+    "run": "https://phet.colorado.edu/sims/html/buoyancy-basics/latest/buoyancy-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/buoyancy-basics/latest/buoyancy-basics_en.html"
+  },
+  {
+    "id": "calculus-grapher",
+    "title": "Calculus Grapher",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/calculus-grapher",
+    "run": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html",
+    "download": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
+  },
+  {
+    "id": "capacitor-lab",
+    "title": "Capacitor Lab",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/capacitor-lab",
+    "run": "https://phet.colorado.edu/sims/cheerpj/capacitor-lab/latest/capacitor-lab.html?simulation=capacitor-lab",
+    "download": "https://phet.colorado.edu/sims/capacitor-lab/capacitor-lab_en.jar"
+  },
+  {
+    "id": "capacitor-lab-basics",
+    "title": "Capacitor Lab: Basics",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+    "run": "https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_en.html"
+  },
+  {
+    "id": "charges-and-fields",
+    "title": "Charges and Fields",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "run": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_en.html",
+    "download": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_en.html"
+  },
+  {
+    "id": "circuit-construction-kit-ac",
+    "title": "Circuit Construction Kit: AC",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac",
+    "run": "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html",
+    "download": "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+  },
+  {
+    "id": "circuit-construction-kit-ac-virtual-lab",
+    "title": "Circuit Construction Kit: AC - Virtual Lab",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac-virtual-lab",
+    "run": "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac-virtual-lab/latest/circuit-construction-kit-ac-virtual-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac-virtual-lab/latest/circuit-construction-kit-ac-virtual-lab_en.html"
+  },
+  {
+    "id": "circuit-construction-kit-dc",
+    "title": "Circuit Construction Kit: DC",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "run": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html",
+    "download": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+  },
+  {
+    "id": "circuit-construction-kit-dc-virtual-lab",
+    "title": "Circuit Construction Kit: DC - Virtual Lab",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab",
+    "run": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc-virtual-lab/latest/circuit-construction-kit-dc-virtual-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc-virtual-lab/latest/circuit-construction-kit-dc-virtual-lab_en.html"
+  },
+  {
+    "id": "collision-lab",
+    "title": "Collision Lab",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/collision-lab",
+    "run": "https://phet.colorado.edu/sims/html/collision-lab/latest/collision-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/collision-lab/latest/collision-lab_en.html"
+  },
+  {
+    "id": "color-vision",
+    "title": "Color Vision",
+    "kind": "html5",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/color-vision",
+    "run": "https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html",
+    "download": "https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html"
+  },
+  {
+    "id": "conductivity",
+    "title": "Conductivity",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/conductivity",
+    "run": "https://phet.colorado.edu/sims/cheerpj/conductivity/latest/conductivity.html?simulation=conductivity",
+    "download": "https://phet.colorado.edu/sims/conductivity/conductivity_en.jar"
+  },
+  {
+    "id": "coulombs-law",
+    "title": "Coulomb's Law",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/coulombs-law",
+    "run": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_en.html",
+    "download": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_en.html"
+  },
+  {
+    "id": "curve-fitting",
+    "title": "Curve Fitting",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/curve-fitting",
+    "run": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html",
+    "download": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html"
+  },
+  {
+    "id": "davisson-germer",
+    "title": "Davisson-Germer: Electron Diffraction",
+    "kind": "java",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/davisson-germer",
+    "run": "https://phet.colorado.edu/sims/quantum-wave-interference/davisson-germer_en.jar",
+    "download": "https://phet.colorado.edu/sims/quantum-wave-interference/davisson-germer_en.jar"
+  },
+  {
+    "id": "density",
+    "title": "Density",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/density",
+    "run": "https://phet.colorado.edu/sims/html/density/latest/density_en.html",
+    "download": "https://phet.colorado.edu/sims/html/density/latest/density_en.html"
+  },
+  {
+    "id": "diffusion",
+    "title": "Diffusion",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/diffusion",
+    "run": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html",
+    "download": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html"
+  },
+  {
+    "id": "covalent-bonds",
+    "title": "Double Wells and Covalent Bonds",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/covalent-bonds",
+    "run": "https://phet.colorado.edu/sims/cheerpj/bound-states/latest/bound-states.html?simulation=covalent-bonds",
+    "download": "https://phet.colorado.edu/sims/bound-states/covalent-bonds_en.jar"
+  },
+  {
+    "id": "double-wells-and-covalent-bonds",
+    "title": "Double Wells and Covalent Bonds",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/double-wells-and-covalent-bonds",
+    "run": "https://phet.colorado.edu/sims/html/double-wells-and-covalent-bonds/latest/double-wells-and-covalent-bonds_en.html",
+    "download": "https://phet.colorado.edu/sims/html/double-wells-and-covalent-bonds/latest/double-wells-and-covalent-bonds_en.html"
+  },
+  {
+    "id": "electric-hockey",
+    "title": "Electric Field Hockey",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/electric-hockey",
+    "run": "https://phet.colorado.edu/sims/cheerpj/electric-hockey/latest/electric-hockey.html?simulation=electric-hockey",
+    "download": "https://phet.colorado.edu/sims/electric-hockey/electric-hockey_en.jar"
+  },
+  {
+    "id": "efield",
+    "title": "Electric Field of Dreams",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/efield",
+    "run": "https://phet.colorado.edu/sims/cheerpj/efield/latest/efield.html?simulation=efield",
+    "download": "https://phet.colorado.edu/sims/efield/efield_en.jar"
+  },
+  {
+    "id": "energy-forms-and-changes",
+    "title": "Energy Forms and Changes",
+    "kind": "html5",
+    "categories": [
+      "Work, Energy & Power",
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "run": "https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_en.html",
+    "download": "https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_en.html"
+  },
+  {
+    "id": "energy-skate-park",
+    "title": "Energy Skate Park",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/energy-skate-park",
+    "run": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html",
+    "download": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html"
+  },
+  {
+    "id": "energy-skate-park-basics",
+    "title": "Energy Skate Park: Basics",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+    "run": "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_en.html"
+  },
+  {
+    "id": "faraday",
+    "title": "Faraday's Electromagnetic Lab",
+    "kind": "java-online",
+    "categories": [
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/faraday",
+    "run": "https://phet.colorado.edu/sims/cheerpj/faraday/latest/faraday.html?simulation=faraday",
+    "download": "https://phet.colorado.edu/sims/faraday/faraday_en.jar"
+  },
+  {
+    "id": "faradays-electromagnetic-lab",
+    "title": "Faraday's Electromagnetic Lab",
+    "kind": "html5",
+    "categories": [
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab",
+    "run": "https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html"
+  },
+  {
+    "id": "faradays-law",
+    "title": "Faraday's Law",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/faradays-law",
+    "run": "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html",
+    "download": "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html"
+  },
+  {
+    "id": "fluid-pressure-and-flow",
+    "title": "Fluid Pressure and Flow",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/fluid-pressure-and-flow",
+    "run": "https://phet.colorado.edu/sims/cheerpj/fluid-pressure-and-flow/latest/fluid-pressure-and-flow.html?simulation=fluid-pressure-and-flow",
+    "download": "https://phet.colorado.edu/sims/fluid-pressure-and-flow/fluid-pressure-and-flow_en.jar"
+  },
+  {
+    "id": "forces-and-motion",
+    "title": "Forces and Motion",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/forces-and-motion",
+    "run": "https://phet.colorado.edu/sims/cheerpj/motion-series/latest/motion-series.html?simulation=forces-and-motion",
+    "download": "https://phet.colorado.edu/sims/motion-series/forces-and-motion_en.jar"
+  },
+  {
+    "id": "forces-and-motion-basics",
+    "title": "Forces and Motion: Basics",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
+    "run": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html"
+  },
+  {
+    "id": "forces-1d",
+    "title": "Forces in 1 Dimension",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/forces-1d",
+    "run": "https://phet.colorado.edu/sims/cheerpj/forces-1d/latest/forces-1d.html?simulation=forces-1d",
+    "download": "https://phet.colorado.edu/sims/forces-1d/forces-1d_en.jar"
+  },
+  {
+    "id": "fourier",
+    "title": "Fourier: Making Waves",
+    "kind": "java-online",
+    "categories": [
+      "Sound & Waves",
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/fourier",
+    "run": "https://phet.colorado.edu/sims/cheerpj/fourier/latest/fourier.html?simulation=fourier",
+    "download": "https://phet.colorado.edu/sims/fourier/fourier_en.jar"
+  },
+  {
+    "id": "fourier-making-waves",
+    "title": "Fourier: Making Waves",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves",
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/fourier-making-waves",
+    "run": "https://phet.colorado.edu/sims/html/fourier-making-waves/latest/fourier-making-waves_en.html",
+    "download": "https://phet.colorado.edu/sims/html/fourier-making-waves/latest/fourier-making-waves_en.html"
+  },
+  {
+    "id": "friction",
+    "title": "Friction",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/friction",
+    "run": "https://phet.colorado.edu/sims/html/friction/latest/friction_en.html",
+    "download": "https://phet.colorado.edu/sims/html/friction/latest/friction_en.html"
+  },
+  {
+    "id": "gas-properties",
+    "title": "Gas Properties",
+    "kind": "html5",
+    "categories": [
+      "Work, Energy & Power",
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/gas-properties",
+    "run": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_en.html",
+    "download": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_en.html"
+  },
+  {
+    "id": "gases-intro",
+    "title": "Gases Intro",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/gases-intro",
+    "run": "https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_en.html",
+    "download": "https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_en.html"
+  },
+  {
+    "id": "generator",
+    "title": "Generator",
+    "kind": "html5",
+    "categories": [
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/generator",
+    "run": "https://phet.colorado.edu/sims/html/generator/latest/generator_en.html",
+    "download": "https://phet.colorado.edu/sims/html/generator/latest/generator_en.html"
+  },
+  {
+    "id": "geometric-optics",
+    "title": "Geometric Optics",
+    "kind": "html5",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/geometric-optics",
+    "run": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_en.html"
+  },
+  {
+    "id": "geometric-optics-basics",
+    "title": "Geometric Optics: Basics",
+    "kind": "html5",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/geometric-optics-basics",
+    "run": "https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_en.html"
+  },
+  {
+    "id": "gravity-and-orbits",
+    "title": "Gravity and Orbits",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/gravity-and-orbits",
+    "run": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html",
+    "download": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html"
+  },
+  {
+    "id": "gravity-force-lab",
+    "title": "Gravity Force Lab",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/gravity-force-lab",
+    "run": "https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_en.html"
+  },
+  {
+    "id": "gravity-force-lab-basics",
+    "title": "Gravity Force Lab: Basics",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/gravity-force-lab-basics",
+    "run": "https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_en.html"
+  },
+  {
+    "id": "hookes-law",
+    "title": "Hooke's Law",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/hookes-law",
+    "run": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html",
+    "download": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html"
+  },
+  {
+    "id": "john-travoltage",
+    "title": "John Travoltage",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/john-travoltage",
+    "run": "https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_en.html",
+    "download": "https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_en.html"
+  },
+  {
+    "id": "travoltage",
+    "title": "John Travoltage",
+    "kind": "java",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/travoltage",
+    "run": "https://phet.colorado.edu/sims/travoltage/travoltage_en.jar",
+    "download": "https://phet.colorado.edu/sims/travoltage/travoltage_en.jar"
+  },
+  {
+    "id": "keplers-laws",
+    "title": "Kepler's Laws",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/keplers-laws",
+    "run": "https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws_en.html",
+    "download": "https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws_en.html"
+  },
+  {
+    "id": "ladybug-motion-2d",
+    "title": "Ladybug Motion 2D",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/ladybug-motion-2d",
+    "run": "https://phet.colorado.edu/sims/cheerpj/ladybug-motion-2d/latest/ladybug-motion-2d.html?simulation=ladybug-motion-2d",
+    "download": "https://phet.colorado.edu/sims/ladybug-motion-2d/ladybug-motion-2d_en.jar"
+  },
+  {
+    "id": "rotation",
+    "title": "Ladybug Revolution",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/rotation",
+    "run": "https://phet.colorado.edu/sims/cheerpj/rotation/latest/rotation.html?simulation=rotation",
+    "download": "https://phet.colorado.edu/sims/rotation/rotation_en.jar"
+  },
+  {
+    "id": "lasers",
+    "title": "Lasers",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/lasers",
+    "run": "https://phet.colorado.edu/sims/cheerpj/lasers/latest/lasers.html?simulation=lasers",
+    "download": "https://phet.colorado.edu/sims/lasers/lasers_en.jar"
+  },
+  {
+    "id": "lunar-lander",
+    "title": "Lunar Lander",
+    "kind": "flash",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/lunar-lander",
+    "run": "https://phet.colorado.edu/sims/lunar-lander/lunar-lander_en.html",
+    "download": "https://phet.colorado.edu/sims/lunar-lander/lunar-lander_en.html"
+  },
+  {
+    "id": "magnet-and-compass",
+    "title": "Magnet and Compass",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/magnet-and-compass",
+    "run": "https://phet.colorado.edu/sims/html/magnet-and-compass/latest/magnet-and-compass_en.html",
+    "download": "https://phet.colorado.edu/sims/html/magnet-and-compass/latest/magnet-and-compass_en.html"
+  },
+  {
+    "id": "magnets-and-electromagnets",
+    "title": "Magnets and Electromagnets",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/magnets-and-electromagnets",
+    "run": "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html",
+    "download": "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
+  },
+  {
+    "id": "mass-spring-lab",
+    "title": "Masses & Springs",
+    "kind": "flash",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/mass-spring-lab",
+    "run": "https://phet.colorado.edu/sims/mass-spring-lab/mass-spring-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/mass-spring-lab/mass-spring-lab_en.html"
+  },
+  {
+    "id": "masses-and-springs",
+    "title": "Masses and Springs",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/masses-and-springs",
+    "run": "https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html",
+    "download": "https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html"
+  },
+  {
+    "id": "masses-and-springs-basics",
+    "title": "Masses and Springs: Basics",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
+    "run": "https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_en.html"
+  },
+  {
+    "id": "maze-game",
+    "title": "Maze Game",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/maze-game",
+    "run": "https://phet.colorado.edu/sims/cheerpj/maze-game/latest/maze-game.html?simulation=maze-game",
+    "download": "https://phet.colorado.edu/sims/maze-game/maze-game_en.jar"
+  },
+  {
+    "id": "microwaves",
+    "title": "Microwaves",
+    "kind": "java-online",
+    "categories": [
+      "Sound & Waves",
+      "Heat & Thermo",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/microwaves",
+    "run": "https://phet.colorado.edu/sims/cheerpj/microwaves/latest/microwaves.html?simulation=microwaves",
+    "download": "https://phet.colorado.edu/sims/microwaves/microwaves_en.jar"
+  },
+  {
+    "id": "models-of-the-hydrogen-atom",
+    "title": "Models of the Hydrogen Atom",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom",
+    "run": "https://phet.colorado.edu/sims/html/models-of-the-hydrogen-atom/latest/models-of-the-hydrogen-atom_en.html",
+    "download": "https://phet.colorado.edu/sims/html/models-of-the-hydrogen-atom/latest/models-of-the-hydrogen-atom_en.html"
+  },
+  {
+    "id": "hydrogen-atom",
+    "title": "Models of the Hydrogen Atom",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/hydrogen-atom",
+    "run": "https://phet.colorado.edu/sims/cheerpj/hydrogen-atom/latest/hydrogen-atom.html?simulation=hydrogen-atom",
+    "download": "https://phet.colorado.edu/sims/hydrogen-atom/hydrogen-atom_en.jar"
+  },
+  {
+    "id": "molecular-motors",
+    "title": "Molecular Motors",
+    "kind": "java-online",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/molecular-motors",
+    "run": "https://phet.colorado.edu/sims/cheerpj/optical-tweezers/latest/optical-tweezers.html?simulation=molecular-motors",
+    "download": "https://phet.colorado.edu/sims/optical-tweezers/molecular-motors_en.jar"
+  },
+  {
+    "id": "molecules-and-light",
+    "title": "Molecules and Light",
+    "kind": "html5",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/molecules-and-light",
+    "run": "https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html",
+    "download": "https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html"
+  },
+  {
+    "id": "motion-2d",
+    "title": "Motion in 2D",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/motion-2d",
+    "run": "https://phet.colorado.edu/sims/cheerpj/motion-2d/latest/motion-2d.html?simulation=motion-2d",
+    "download": "https://phet.colorado.edu/sims/motion-2d/motion-2d_en.jar"
+  },
+  {
+    "id": "my-solar-system",
+    "title": "My Solar System",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/my-solar-system",
+    "run": "https://phet.colorado.edu/sims/html/my-solar-system/latest/my-solar-system_en.html",
+    "download": "https://phet.colorado.edu/sims/html/my-solar-system/latest/my-solar-system_en.html"
+  },
+  {
+    "id": "discharge-lamps",
+    "title": "Neon Lights & Other Discharge Lamps",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/discharge-lamps",
+    "run": "https://phet.colorado.edu/sims/cheerpj/discharge-lamps/latest/discharge-lamps.html?simulation=discharge-lamps",
+    "download": "https://phet.colorado.edu/sims/discharge-lamps/discharge-lamps_en.jar"
+  },
+  {
+    "id": "normal-modes",
+    "title": "Normal Modes",
+    "kind": "flash",
+    "categories": [
+      "Motion",
+      "Sound & Waves"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/normal-modes",
+    "run": "https://phet.colorado.edu/sims/normal-modes/normal-modes_en.html",
+    "download": "https://phet.colorado.edu/sims/normal-modes/normal-modes_en.html"
+  },
+  {
+    "id": "nuclear-fission",
+    "title": "Nuclear Fission",
+    "kind": "java-online",
+    "categories": [
+      "Work, Energy & Power",
+      "Heat & Thermo",
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/nuclear-fission",
+    "run": "https://phet.colorado.edu/sims/cheerpj/nuclear-physics/latest/nuclear-physics.html?simulation=nuclear-fission",
+    "download": "https://phet.colorado.edu/sims/nuclear-physics/nuclear-fission_en.jar"
+  },
+  {
+    "id": "ohms-law",
+    "title": "Ohm's Law",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/ohms-law",
+    "run": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html",
+    "download": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html"
+  },
+  {
+    "id": "optical-quantum-control",
+    "title": "Optical Quantum Control",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/optical-quantum-control",
+    "run": "https://phet.colorado.edu/sims/cheerpj/optical-quantum-control/latest/optical-quantum-control.html?simulation=optical-quantum-control",
+    "download": "https://phet.colorado.edu/sims/optical-quantum-control/optical-quantum-control_en.jar"
+  },
+  {
+    "id": "optical-tweezers",
+    "title": "Optical Tweezers and Applications",
+    "kind": "java-online",
+    "categories": [
+      "Sound & Waves",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/optical-tweezers",
+    "run": "https://phet.colorado.edu/sims/cheerpj/optical-tweezers/latest/optical-tweezers.html?simulation=optical-tweezers",
+    "download": "https://phet.colorado.edu/sims/optical-tweezers/optical-tweezers_en.jar"
+  },
+  {
+    "id": "particle-in-a-box",
+    "title": "Particle in a Box",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/particle-in-a-box",
+    "run": "https://phet.colorado.edu/sims/html/particle-in-a-box/latest/particle-in-a-box_en.html",
+    "download": "https://phet.colorado.edu/sims/html/particle-in-a-box/latest/particle-in-a-box_en.html"
+  },
+  {
+    "id": "pendulum-lab",
+    "title": "Pendulum Lab",
+    "kind": "html5",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+    "run": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html"
+  },
+  {
+    "id": "photoelectric-effect",
+    "title": "Photoelectric Effect",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/photoelectric-effect",
+    "run": "https://phet.colorado.edu/sims/html/photoelectric-effect/latest/photoelectric-effect_en.html",
+    "download": "https://phet.colorado.edu/sims/html/photoelectric-effect/latest/photoelectric-effect_en.html"
+  },
+  {
+    "id": "photoelectric",
+    "title": "Photoelectric Effect",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/photoelectric",
+    "run": "https://phet.colorado.edu/sims/cheerpj/photoelectric/latest/photoelectric.html?simulation=photoelectric",
+    "download": "https://phet.colorado.edu/sims/photoelectric/photoelectric_en.jar"
+  },
+  {
+    "id": "plinko-probability",
+    "title": "Plinko Probability",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/plinko-probability",
+    "run": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_en.html",
+    "download": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_en.html"
+  },
+  {
+    "id": "projectile-data-lab",
+    "title": "Projectile Data Lab",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/projectile-data-lab",
+    "run": "https://phet.colorado.edu/sims/html/projectile-data-lab/latest/projectile-data-lab_en.html",
+    "download": "https://phet.colorado.edu/sims/html/projectile-data-lab/latest/projectile-data-lab_en.html"
+  },
+  {
+    "id": "projectile-motion",
+    "title": "Projectile Motion",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/projectile-motion",
+    "run": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html",
+    "download": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html"
+  },
+  {
+    "id": "bound-states",
+    "title": "Quantum Bound States",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/bound-states",
+    "run": "https://phet.colorado.edu/sims/cheerpj/bound-states/latest/bound-states.html?simulation=bound-states",
+    "download": "https://phet.colorado.edu/sims/bound-states/bound-states_en.jar"
+  },
+  {
+    "id": "quantum-bound-states",
+    "title": "Quantum Bound States",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/quantum-bound-states",
+    "run": "https://phet.colorado.edu/sims/html/quantum-bound-states/latest/quantum-bound-states_en.html",
+    "download": "https://phet.colorado.edu/sims/html/quantum-bound-states/latest/quantum-bound-states_en.html"
+  },
+  {
+    "id": "quantum-coin-toss",
+    "title": "Quantum Coin Toss",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/quantum-coin-toss",
+    "run": "https://phet.colorado.edu/sims/html/quantum-coin-toss/latest/quantum-coin-toss_en.html",
+    "download": "https://phet.colorado.edu/sims/html/quantum-coin-toss/latest/quantum-coin-toss_en.html"
+  },
+  {
+    "id": "quantum-measurement",
+    "title": "Quantum Measurement",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/quantum-measurement",
+    "run": "https://phet.colorado.edu/sims/html/quantum-measurement/latest/quantum-measurement_en.html",
+    "download": "https://phet.colorado.edu/sims/html/quantum-measurement/latest/quantum-measurement_en.html"
+  },
+  {
+    "id": "quantum-tunneling",
+    "title": "Quantum Tunneling and Wave Packets",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/quantum-tunneling",
+    "run": "https://phet.colorado.edu/sims/cheerpj/quantum-tunneling/latest/quantum-tunneling.html?simulation=quantum-tunneling",
+    "download": "https://phet.colorado.edu/sims/quantum-tunneling/quantum-tunneling_en.jar"
+  },
+  {
+    "id": "quantum-wave-interference",
+    "title": "Quantum Wave Interference",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves",
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/quantum-wave-interference",
+    "run": "https://phet.colorado.edu/sims/html/quantum-wave-interference/latest/quantum-wave-interference_en.html",
+    "download": "https://phet.colorado.edu/sims/html/quantum-wave-interference/latest/quantum-wave-interference_en.html"
+  },
+  {
+    "id": "radiating-charge",
+    "title": "Radiating Charge",
+    "kind": "flash",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/radiating-charge",
+    "run": "https://phet.colorado.edu/sims/radiating-charge/radiating-charge_en.html",
+    "download": "https://phet.colorado.edu/sims/radiating-charge/radiating-charge_en.html"
+  },
+  {
+    "id": "radio-waves",
+    "title": "Radio Waves & Electromagnetic Fields",
+    "kind": "java-online",
+    "categories": [
+      "Sound & Waves",
+      "Light & Radiation",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/radio-waves",
+    "run": "https://phet.colorado.edu/sims/cheerpj/radio-waves/latest/radio-waves.html?simulation=radio-waves",
+    "download": "https://phet.colorado.edu/sims/radio-waves/radio-waves_en.jar"
+  },
+  {
+    "id": "radioactive-dating-game",
+    "title": "Radioactive Dating Game",
+    "kind": "java-online",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/radioactive-dating-game",
+    "run": "https://phet.colorado.edu/sims/cheerpj/nuclear-physics/latest/nuclear-physics.html?simulation=radioactive-dating-game",
+    "download": "https://phet.colorado.edu/sims/nuclear-physics/radioactive-dating-game_en.jar"
+  },
+  {
+    "id": "ramp-forces-and-motion",
+    "title": "Ramp: Forces and Motion",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/ramp-forces-and-motion",
+    "run": "https://phet.colorado.edu/sims/cheerpj/motion-series/latest/motion-series.html?simulation=ramp-forces-and-motion",
+    "download": "https://phet.colorado.edu/sims/motion-series/ramp-forces-and-motion_en.jar"
+  },
+  {
+    "id": "reactions-and-rates",
+    "title": "Reactions & Rates",
+    "kind": "java-online",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/reactions-and-rates",
+    "run": "https://phet.colorado.edu/sims/cheerpj/reactions-and-rates/latest/reactions-and-rates.html?simulation=reactions-and-rates",
+    "download": "https://phet.colorado.edu/sims/reactions-and-rates/reactions-and-rates_en.jar"
+  },
+  {
+    "id": "resistance-in-a-wire",
+    "title": "Resistance in a Wire",
+    "kind": "html5",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/resistance-in-a-wire",
+    "run": "https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_en.html",
+    "download": "https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_en.html"
+  },
+  {
+    "id": "resonance",
+    "title": "Resonance",
+    "kind": "flash",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/resonance",
+    "run": "https://phet.colorado.edu/sims/resonance/resonance_en.html",
+    "download": "https://phet.colorado.edu/sims/resonance/resonance_en.html"
+  },
+  {
+    "id": "reversible-reactions",
+    "title": "Reversible Reactions",
+    "kind": "java-online",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/reversible-reactions",
+    "run": "https://phet.colorado.edu/sims/cheerpj/ideal-gas/latest/ideal-gas.html?simulation=reversible-reactions",
+    "download": "https://phet.colorado.edu/sims/ideal-gas/reversible-reactions_en.jar"
+  },
+  {
+    "id": "rutherford-scattering",
+    "title": "Rutherford Scattering",
+    "kind": "html5",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/rutherford-scattering",
+    "run": "https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_en.html",
+    "download": "https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_en.html"
+  },
+  {
+    "id": "semiconductor",
+    "title": "Semiconductors",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/semiconductor",
+    "run": "https://phet.colorado.edu/sims/cheerpj/semiconductor/latest/semiconductor.html?simulation=semiconductor",
+    "download": "https://phet.colorado.edu/sims/semiconductor/semiconductor_en.jar"
+  },
+  {
+    "id": "signal-circuit",
+    "title": "Signal Circuit",
+    "kind": "java-online",
+    "categories": [
+      "Electricity, Magnets & Circuits"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/signal-circuit",
+    "run": "https://phet.colorado.edu/sims/cheerpj/signal-circuit/latest/signal-circuit.html?simulation=signal-circuit",
+    "download": "https://phet.colorado.edu/sims/signal-circuit/signal-circuit_en.jar"
+  },
+  {
+    "id": "mri",
+    "title": "Simplified MRI",
+    "kind": "java-online",
+    "categories": [
+      "Quantum Phenomena",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/mri",
+    "run": "https://phet.colorado.edu/sims/cheerpj/mri/latest/mri.html?simulation=mri",
+    "download": "https://phet.colorado.edu/sims/mri/mri_en.jar"
+  },
+  {
+    "id": "sound",
+    "title": "Sound",
+    "kind": "java",
+    "categories": [
+      "Sound & Waves"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/sound",
+    "run": "https://phet.colorado.edu/sims/sound/sound_en.jar",
+    "download": "https://phet.colorado.edu/sims/sound/sound_en.jar"
+  },
+  {
+    "id": "sound-waves",
+    "title": "Sound Waves",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/sound-waves",
+    "run": "https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_en.html",
+    "download": "https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_en.html"
+  },
+  {
+    "id": "states-of-matter",
+    "title": "States of Matter",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/states-of-matter",
+    "run": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html",
+    "download": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html"
+  },
+  {
+    "id": "states-of-matter-basics",
+    "title": "States of Matter: Basics",
+    "kind": "html5",
+    "categories": [
+      "Heat & Thermo"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+    "run": "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_en.html",
+    "download": "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_en.html"
+  },
+  {
+    "id": "stern-gerlach",
+    "title": "Stern-Gerlach Experiment",
+    "kind": "flash",
+    "categories": [
+      "Quantum Phenomena"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/stern-gerlach",
+    "run": "https://phet.colorado.edu/sims/stern-gerlach/stern-gerlach_en.html",
+    "download": "https://phet.colorado.edu/sims/stern-gerlach/stern-gerlach_en.html"
+  },
+  {
+    "id": "stretching-dna",
+    "title": "Stretching DNA",
+    "kind": "java-online",
+    "categories": [
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/stretching-dna",
+    "run": "https://phet.colorado.edu/sims/cheerpj/optical-tweezers/latest/optical-tweezers.html?simulation=stretching-dna",
+    "download": "https://phet.colorado.edu/sims/optical-tweezers/stretching-dna_en.jar"
+  },
+  {
+    "id": "greenhouse",
+    "title": "The Greenhouse Effect",
+    "kind": "java-online",
+    "categories": [
+      "Heat & Thermo",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/greenhouse",
+    "run": "https://phet.colorado.edu/sims/cheerpj/greenhouse/latest/greenhouse.html?simulation=greenhouse",
+    "download": "https://phet.colorado.edu/sims/greenhouse/greenhouse_en.jar"
+  },
+  {
+    "id": "moving-man",
+    "title": "The Moving Man",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/moving-man",
+    "run": "https://phet.colorado.edu/sims/cheerpj/moving-man/latest/moving-man.html?simulation=moving-man",
+    "download": "https://phet.colorado.edu/sims/moving-man/moving-man_en.jar"
+  },
+  {
+    "id": "the-ramp",
+    "title": "The Ramp",
+    "kind": "java-online",
+    "categories": [
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/the-ramp",
+    "run": "https://phet.colorado.edu/sims/cheerpj/the-ramp/latest/the-ramp.html?simulation=the-ramp",
+    "download": "https://phet.colorado.edu/sims/the-ramp/the-ramp_en.jar"
+  },
+  {
+    "id": "torque",
+    "title": "Torque",
+    "kind": "java-online",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/torque",
+    "run": "https://phet.colorado.edu/sims/cheerpj/rotation/latest/rotation.html?simulation=torque",
+    "download": "https://phet.colorado.edu/sims/rotation/torque_en.jar"
+  },
+  {
+    "id": "under-pressure",
+    "title": "Under Pressure",
+    "kind": "html5",
+    "categories": [],
+    "page": "https://phet.colorado.edu/en/simulations/under-pressure",
+    "run": "https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_en.html",
+    "download": "https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_en.html"
+  },
+  {
+    "id": "vector-addition",
+    "title": "Vector Addition",
+    "kind": "html5",
+    "categories": [
+      "Motion"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/vector-addition",
+    "run": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html",
+    "download": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html"
+  },
+  {
+    "id": "wave-interference",
+    "title": "Wave Interference",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/wave-interference",
+    "run": "https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_en.html",
+    "download": "https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_en.html"
+  },
+  {
+    "id": "wave-on-a-string",
+    "title": "Wave on a String",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/wave-on-a-string",
+    "run": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html",
+    "download": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html"
+  },
+  {
+    "id": "waves-intro",
+    "title": "Waves Intro",
+    "kind": "html5",
+    "categories": [
+      "Sound & Waves",
+      "Light & Radiation"
+    ],
+    "page": "https://phet.colorado.edu/en/simulations/waves-intro",
+    "run": "https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html",
+    "download": "https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html"
+  }
+]

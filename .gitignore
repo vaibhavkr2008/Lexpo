@@ -1,0 +1,7 @@
+/target/
+/__pycache__/
+*.pyc
+/web/phet-cache/
+/web/ruffle/
+/site-build/
+/.pages-cache/

@@ -1,0 +1,527 @@
+[
+  {
+    "id": "1-1",
+    "tier": 1,
+    "name": "Pinhole Camera (Camera Obscura)",
+    "description": "Light travels in straight lines — a tiny hole forms an inverted image without any lens.",
+    "principle": "Rectilinear propagation of light; image inversion.",
+    "equipment": "Shoebox or tube, aluminium foil, pin/needle, tracing paper or wax paper, tape, dark room or hood.",
+    "method": "Cut a hole in one end of the box, cover it with foil, poke a clean small pinhole in the foil. Cover the other end with translucent paper as a screen. Point the pinhole at a bright window or lamp in a darkened room and observe the inverted image on the screen. Vary pinhole diameter and box length to see the sharpness/brightness trade-off.",
+    "expected": "Image size ∝ box length; smaller pinhole → sharper but dimmer image (up to a diffraction-limited optimum).",
+    "difficulty": "Trivial / ~$0 (recycled materials)."
+  },
+  {
+    "id": "1-2",
+    "tier": 1,
+    "name": "Law of Reflection Verification",
+    "description": "Angle of incidence equals angle of reflection, measured off a plane mirror.",
+    "principle": "Specular reflection geometry.",
+    "equipment": "Small mirror, laser pointer or flashlight with slit, protractor, graph paper, ruler.",
+    "method": "Tape the mirror vertically on graph paper, shine a thin beam at it at a known angle from the normal, mark the incident and reflected rays, measure both angles with the protractor. Repeat at 5–6 angles and tabulate.",
+    "expected": "Plot angle-in vs angle-out — should be a straight line of slope 1.",
+    "difficulty": "Trivial / under $5 if you don't already own a laser pointer."
+  },
+  {
+    "id": "1-3",
+    "tier": 1,
+    "name": "Refraction & Snell's Law",
+    "description": "Light bends when crossing a boundary between media of different refractive index.",
+    "principle": "Snell's law, refractive index measurement.",
+    "equipment": "Glass of water or a semicircular acrylic/glass block, laser pointer, protractor, graph paper.",
+    "method": "Shine the laser into the flat face of a semicircular block at various angles so the ray exits through the curved face without bending there. Measure angle of incidence and angle of refraction at the flat face for each trial, then compute n = sin(θ1)/sin(θ2).",
+    "expected": "n for water ≈ 1.33, for acrylic ≈ 1.49, for glass ≈ 1.5.",
+    "difficulty": "Very low / $5–15 for a cheap acrylic semicircular block online."
+  },
+  {
+    "id": "1-4",
+    "tier": 1,
+    "name": "The Bent-Pencil / Disappearing-Coin Illusion",
+    "description": "Apparent displacement of submerged objects due to refraction at the air–water interface.",
+    "principle": "Qualitative refraction, apparent depth.",
+    "equipment": "Glass/bowl, water, pencil or coin, coin + opaque mug (classic 'disappearing coin' version).",
+    "method": "Place a pencil half in water and observe the apparent bend at the surface from different viewing angles. For the coin version, place a coin in an empty mug, step back until it just disappears behind the rim, then have someone pour water in without moving your head — the coin reappears.",
+    "difficulty": "Trivial / $0."
+  },
+  {
+    "id": "1-5",
+    "tier": 1,
+    "name": "Total Internal Reflection — Light Pipe / Water Stream",
+    "description": "Beyond the critical angle, light cannot exit a denser medium and reflects entirely internally — the basis of optical fibers.",
+    "principle": "Critical angle, total internal reflection, fiber-optic principle.",
+    "equipment": "Plastic bottle with a small hole near the base, laser pointer, dark room, bucket/sink.",
+    "method": "Fill the bottle with water, shine the laser through the opposite wall so it enters the water and travels toward the hole; as water streams out, the light is trapped inside the curving stream of water and visibly 'bends' with it, guided by repeated total internal reflection.",
+    "difficulty": "Trivial / $0–5."
+  },
+  {
+    "id": "1-6",
+    "tier": 1,
+    "name": "Dispersion — Prism Rainbow",
+    "description": "Refractive index varies with wavelength, so white light splits into its spectrum.",
+    "principle": "Dispersion, visible spectrum.",
+    "equipment": "Glass or acrylic triangular prism, sunlight or a bright white flashlight, white screen/wall.",
+    "method": "Let sunlight or a narrow white beam strike one face of the prism; catch the emerging fan of colors on a white card. Note the order of colors (red bends least, violet most).",
+    "difficulty": "Very low / $5–10 for a prism."
+  },
+  {
+    "id": "1-7",
+    "tier": 1,
+    "name": "Additive Color Mixing (RGB)",
+    "description": "Red, green and blue light combine to make other colors and, together, white — different from paint mixing.",
+    "principle": "Additive color model, how screens/displays work.",
+    "equipment": "Three flashlights or LEDs (red, green, blue) or colored cellophane over one flashlight each, white wall, dark room.",
+    "method": "Overlap the three colored beams on a white wall in different combinations (R+G, G+B, R+B, R+G+B) and note the resulting colors (yellow, cyan, magenta, white).",
+    "difficulty": "Very low / $5–10 for colored LEDs or cellophane."
+  },
+  {
+    "id": "1-8",
+    "tier": 1,
+    "name": "Subtractive Color Mixing (Filters)",
+    "description": "Color filters each absorb a band of wavelengths and transmit the rest; stacking filters subtracts more and more.",
+    "principle": "Subtractive color model, how filters/paint work.",
+    "equipment": "Red, green, blue (or CMY) transparent color filters/gels, white light source, screen.",
+    "method": "Pass white light through one filter, then two stacked, then three, and observe how transmitted color narrows and eventually blocks almost all light.",
+    "difficulty": "Very low / $5."
+  },
+  {
+    "id": "1-9",
+    "tier": 1,
+    "name": "Shadows — Umbra & Penumbra",
+    "description": "Point vs extended light sources create sharp vs graded shadow regions.",
+    "principle": "Umbra, penumbra, basis of eclipses.",
+    "equipment": "Opaque object, a small bright point source (bare LED/bulb) and an extended source (frosted bulb or multiple LEDs), white screen/wall.",
+    "method": "Cast a shadow with the point source — note the sharp edge. Repeat with the extended source and note the blurred penumbra fringe. Try two separated sources and observe overlapping shadow regions.",
+    "difficulty": "Trivial / $0–5."
+  },
+  {
+    "id": "1-10",
+    "tier": 1,
+    "name": "Pepper's Ghost Illusion",
+    "description": "A sheet of glass partially reflects and partially transmits light, letting a hidden image be superimposed as a 'ghost'.",
+    "principle": "Partial reflection/transmission, beamsplitting.",
+    "equipment": "Large clear glass or acrylic sheet, a brightly lit hidden object/figure, a dim viewing room, black background behind the glass.",
+    "method": "Angle the glass at ~45° between the viewer and a dark backdrop; place the brightly lit object off to the side so its reflection in the glass appears to float in the dark space beyond.",
+    "difficulty": "Low / $5–15 for an acrylic sheet."
+  },
+  {
+    "id": "1-11",
+    "tier": 1,
+    "name": "Mirror Image Formation (Plane, Concave, Convex)",
+    "description": "Mirror curvature changes image size, orientation, and virtual/real nature.",
+    "principle": "Image formation rules for mirrors.",
+    "equipment": "Flat mirror, the back (convex) and front (concave) of a polished spoon, a small object/candle (unlit) or LED.",
+    "method": "View yourself/an object in the flat mirror, then in the convex back of a spoon (wide-angle, reduced image) and the concave front (magnified when close, inverted when far — find the point where the image flips).",
+    "difficulty": "Trivial / $0."
+  },
+  {
+    "id": "1-12",
+    "tier": 1,
+    "name": "Convex Lens Image Formation & Focal Length",
+    "description": "A converging lens forms real or virtual images depending on object distance relative to focal length.",
+    "principle": "Thin-lens equation 1/f = 1/v − 1/u (sign convention dependent).",
+    "equipment": "Magnifying glass or simple convex lens, white card/screen, bright small source (LED or candle flame — if using flame, adult supervision), ruler, optical bench improvised from a ruler/rail.",
+    "method": "Focus distant sunlight on the card to find f directly (image sharp at f). Then move a near LED source and screen along the rail, adjusting the screen until a sharp image forms; record object distance u and image distance v for several positions and verify the lens equation.",
+    "difficulty": "Very low / $3–10 for a lens."
+  },
+  {
+    "id": "1-13",
+    "tier": 1,
+    "name": "Polarization Intro — Two Polarizer Sheets",
+    "description": "Light can be polarized (oscillating in one plane); a second polarizer at 90° blocks it.",
+    "principle": "Linear polarization, Malus's law qualitatively.",
+    "equipment": "Two polarizing filter sheets (or two lenses from old 3D-glasses/polarized sunglasses), light source.",
+    "method": "Hold one polarizer in front of a light, then the second behind it; slowly rotate the second — brightness fades to near-zero at 90° and returns at 180°.",
+    "difficulty": "Very low / $3–8 for polarizing film, or reuse polarized sunglasses/3D glasses."
+  },
+  {
+    "id": "1-14",
+    "tier": 1,
+    "name": "Tyndall Effect — Why the Sky Is Blue",
+    "description": "Small particles scatter shorter (blue) wavelengths more strongly than longer (red) ones — Rayleigh-type scattering.",
+    "principle": "Light scattering, basis of sky-blue/sunset-red.",
+    "equipment": "Clear tank or tall glass of water, a few drops of milk, laser pointer or bright white flashlight, dark room.",
+    "method": "Add a few drops of milk to water and stir; shine the laser/flashlight through the tank from the side. The beam path appears bluish from the side and the transmitted light looks orange/red when viewed from the far end, mimicking sky/sunset coloring.",
+    "difficulty": "Trivial / $0–5."
+  },
+  {
+    "id": "1-15",
+    "tier": 1,
+    "name": "Afterimages & Persistence of Vision",
+    "description": "The retina keeps responding briefly after a stimulus ends, letting the brain fuse rapid images (basis of film/video and color-disc illusions).",
+    "principle": "Persistence of vision, complementary afterimage colors.",
+    "equipment": "Printed Benham's disc or a colored pinwheel, a drill/motor or string to spin it, bright steady lighting.",
+    "method": "Spin a black-and-white Benham's disc fast under bright light and observe illusory colors (uses eye physiology, not light itself, as the variable) — or stare at a saturated color patch for 20–30s then look at a white wall to see its complementary afterimage.",
+    "difficulty": "Trivial / $0."
+  },
+  {
+    "id": "2-1",
+    "tier": 2,
+    "name": "Diffraction Grating Wavelength Measurement",
+    "description": "A grating splits light into orders by diffraction; the angle of each order depends on wavelength and groove spacing.",
+    "principle": "Diffraction grating equation d·sinθ = mλ.",
+    "equipment": "Laser pointer (known or unknown wavelength), diffraction grating film (e.g., 1000 or 500 lines/mm), screen, ruler/tape, tripod/clamp for the laser.",
+    "method": "Mount the grating a fixed distance L from a screen, shine the laser through it, and measure the spacing x between the central and first-order spots. Compute θ = arctan(x/L), then solve for λ using d (1/lines-per-mm) and m=1.",
+    "expected": "A 650 nm red laser should give λ within a few % if grating spacing is accurate.",
+    "difficulty": "Low / $5–15 for grating film."
+  },
+  {
+    "id": "2-2",
+    "tier": 2,
+    "name": "DIY CD/DVD Spectrometer",
+    "description": "The microgrooves on a CD/DVD act as a reflection diffraction grating, separating light by wavelength.",
+    "principle": "Emission-spectrum comparison between light sources.",
+    "equipment": "Old CD or DVD, cardboard box, razor blade (for a slit), black tape, various light sources (incandescent bulb, CFL, white LED, sodium street lamp if accessible, sunlight — never look at the sun directly).",
+    "method": "Build a box with a narrow slit on one side and the CD mounted at an angle inside; view through a hole, pointing the slit at each source, and sketch/photograph the banded (line) vs continuous spectra you see.",
+    "difficulty": "Low / $0–5 (recycled parts)."
+  },
+  {
+    "id": "2-3",
+    "tier": 2,
+    "name": "Soap Film Thin-Film Interference",
+    "description": "Light reflecting off the front and back surfaces of a thin film interferes constructively/destructively depending on film thickness and wavelength.",
+    "principle": "Thin-film interference, iridescent color bands.",
+    "equipment": "Dish soap + water (+ a little glycerin for longer-lived films), wire loop or flat frame, bright white light, dark background.",
+    "method": "Dip the loop, hold the film vertically so gravity thins it over time, and watch the colored bands shift, swirl, and eventually go black just before popping (zero-thickness destructive interference).",
+    "difficulty": "Trivial / $0–2."
+  },
+  {
+    "id": "2-4",
+    "tier": 2,
+    "name": "Newton's Rings",
+    "description": "An air gap between a slightly curved lens and a flat glass plate produces concentric interference rings.",
+    "principle": "Thin-film interference with a varying air gap, used historically to measure lens curvature.",
+    "equipment": "Plano-convex lens (long focal length, e.g. >500 mm) resting on a flat glass plate, monochromatic-ish source (sodium lamp, or a single-color LED/filtered flashlight for cruder rings), magnifier/loupe.",
+    "method": "Rest the lens curved-side-down on the flat plate under the light source and view from directly above through a loupe — concentric bright/dark rings should be visible centered where the surfaces touch.",
+    "difficulty": "Moderate / $10–25 if buying a suitable long-focal-length lens."
+  },
+  {
+    "id": "2-5",
+    "tier": 2,
+    "name": "Brewster's Angle Measurement",
+    "description": "At one specific angle of incidence, light reflected off a dielectric surface becomes fully linearly polarized.",
+    "principle": "Brewster's law: tanθ_B = n2/n1.",
+    "equipment": "Glass or acrylic plate, laser pointer, one polarizing filter, protractor, mount/tripod.",
+    "method": "Shine the laser at the glass surface at varying angles while viewing the reflected beam through a rotating polarizer; find the incidence angle at which the reflected spot can be made to go completely dark for one polarizer orientation — that is Brewster's angle. Compute n from tanθ_B.",
+    "difficulty": "Low / $10–20."
+  },
+  {
+    "id": "2-6",
+    "tier": 2,
+    "name": "Malus's Law Quantitative Verification",
+    "description": "Transmitted intensity through a polarizer varies as cos2θ relative to the incoming polarization axis.",
+    "principle": "I = I0cos2θ.",
+    "equipment": "Laser pointer (already linearly polarized) or light + one polarizer to create polarized light, a second rotatable polarizer with angle markings, a photoresistor (LDR) or phone light-meter app, multimeter (if using LDR).",
+    "method": "Fix the polarized source, rotate the analyzer in 10–15° steps, and record relative intensity at each angle using the LDR/multimeter or a lux app. Plot intensity vs angle and overlay the cos2θ curve.",
+    "difficulty": "Low-moderate / $5–15 for polarizers + LDR."
+  },
+  {
+    "id": "2-7",
+    "tier": 2,
+    "name": "Critical Angle & Fiber-Optic Light Pipe (Acrylic Rod)",
+    "description": "Light guided through a transparent rod/fiber by repeated total internal reflection, even around gentle bends.",
+    "principle": "Fiber-optic principle, critical angle calculation.",
+    "equipment": "Clear acrylic rod or a length of plastic optical fiber, laser pointer or bright LED, dark room.",
+    "method": "Shine light into one end and bend the rod/fiber gently, observing that light still exits mostly at the far end rather than leaking out the sides (small leakage increases with bend sharpness).",
+    "difficulty": "Low / $5–15 for an acrylic light rod or scrap POF cable."
+  },
+  {
+    "id": "2-8",
+    "tier": 2,
+    "name": "Optical Bench Ray-Tracing with Mirrors & Lenses",
+    "description": "Building a simple rail-mounted bench lets you verify image formation rules quantitatively for several optical elements.",
+    "principle": "Ray diagrams for concave/convex mirrors and lenses, magnification formulas.",
+    "equipment": "A straight rail/ruler, moveable mounts/clamps or clay blobs, concave & convex mirrors, convex & concave lenses, a small illuminated object (LED arrow cut-out), a screen.",
+    "method": "Systematically vary object distance for each element, record image distance/size/orientation, and compare with theoretical predictions (magnification m = -v/u, lens/mirror equations).",
+    "difficulty": "Low-moderate / $15–40 for a basic optics kit."
+  },
+  {
+    "id": "2-9",
+    "tier": 2,
+    "name": "Chromatic Aberration Demonstration",
+    "description": "Simple lenses focus different wavelengths at slightly different distances, causing color fringing.",
+    "principle": "Dispersion inside a lens, why achromatic doublets exist.",
+    "equipment": "A cheap, strongly curved single lens (high chromatic aberration), white point source (small bright LED), screen, (optional) achromatic lens for comparison.",
+    "method": "Focus the white LED through the simple lens onto a screen and move the screen slightly fore/aft of best focus; note colored fringes (blue/violet focusing closer, red farther). Repeat with an achromatic lens for comparison if available.",
+    "difficulty": "Low / $5–15."
+  },
+  {
+    "id": "2-10",
+    "tier": 2,
+    "name": "Single-Slit / Obstacle Diffraction Patterns",
+    "description": "Light diffracts around edges and through narrow openings, producing characteristic fringe patterns.",
+    "principle": "Single-slit diffraction, Fresnel diffraction around a thin obstacle.",
+    "equipment": "Laser pointer, a razor blade or two to make a very narrow adjustable slit (or a human hair / thin wire taped across an aperture), screen, dark room.",
+    "method": "Shine the laser through the narrow slit or past the hair/wire onto a distant screen and observe the diffraction fringe pattern (a central bright band flanked by dimmer side bands for a slit; a faint bright spot/line for a thin obstacle).",
+    "difficulty": "Low / $5–10."
+  },
+  {
+    "id": "2-11",
+    "tier": 2,
+    "name": "Polarized Scattering Verification (Sky-Blue, Extended)",
+    "description": "Light scattered at 90° from the incident beam by small particles is strongly polarized — exactly as skylight is.",
+    "principle": "Polarization of Rayleigh-type scattering.",
+    "equipment": "Milk-water tank setup (as in Tier 1 Tyndall experiment), laser pointer, polarizing filter, dark room.",
+    "method": "Shine the laser through the turbid water and view the scattered light from the side through a rotating polarizer — intensity should vary strongly with polarizer angle, confirming scattered light is polarized, unlike the unscattered beam.",
+    "difficulty": "Low / reuses Tier-1 setup + $5 polarizer."
+  },
+  {
+    "id": "2-12",
+    "tier": 2,
+    "name": "Fluorescence Demonstration",
+    "description": "Some materials absorb UV (invisible) photons and re-emit lower-energy visible photons.",
+    "principle": "Fluorescence, Stokes shift (qualitative).",
+    "equipment": "UV (365/395 nm) flashlight, tonic water (contains quinine), fluorescent highlighter ink, fluorescent minerals or fluorescent paper/stickers, dark room.",
+    "method": "Shine the UV flashlight on each sample in a dark room and note the visible glow color versus the invisible UV source; compare brightness/color across materials.",
+    "difficulty": "Low / $8–15 for a UV flashlight."
+  },
+  {
+    "id": "2-13",
+    "tier": 2,
+    "name": "Simple Li-Fi — Light-Based Audio/Data Link",
+    "description": "Light intensity can be modulated to carry an audio or digital signal, detected by a photodiode on the receiving end.",
+    "principle": "Optical wireless communication basics.",
+    "equipment": "LED or laser diode, simple transistor driver circuit, audio source (phone headphone jack) or microcontroller for digital data, photodiode/solar cell receiver, amplifier circuit or microcontroller ADC, speaker or serial monitor.",
+    "method": "Modulate the LED's brightness with an audio signal (simple AC-coupled driver) and recover sound at a photodiode + amplifier a few meters away in a dim room; for a digital version, blink an LED with on/off keying from a microcontroller and decode with a photodiode + comparator on the receiving microcontroller.",
+    "difficulty": "Moderate / $10–25 in components if you don't already have a basic electronics kit."
+  },
+  {
+    "id": "2-14",
+    "tier": 2,
+    "name": "Inverse Square Law of Light Intensity",
+    "description": "Light intensity from a point source falls off as 1/distance2.",
+    "principle": "Photometric inverse-square law.",
+    "equipment": "Small bright light source (bare LED/bulb), light meter (lux app on phone or LDR+multimeter calibrated relatively), tape measure, dark room.",
+    "method": "Measure relative intensity at several distances from the source (e.g., 20, 40, 60, 80, 100 cm) and plot intensity vs 1/d2. Should be linear.",
+    "difficulty": "Trivial-low / $0–5."
+  },
+  {
+    "id": "3-1",
+    "tier": 3,
+    "name": "DIY Michelson Interferometer",
+    "description": "A beamsplitter sends light down two perpendicular arms to mirrors; recombined beams interfere, and moving one mirror by λ/2 shifts the fringe pattern by one full cycle.",
+    "principle": "Two-beam interference, precision displacement measurement, basis of LIGO.",
+    "equipment": "Coherent laser diode (stable, e.g. a laser pointer clamped rigidly), a 50/50 beamsplitter cube or plate (or a thin glass microscope slide at 45°), two front-surface mirrors, one mirror on a fine adjustment/micrometer stage (or a cheap piezo/screw-fed stage), lens to expand the beam, screen, sturdy vibration-damped base (e.g., a weighted board on foam).",
+    "method": "Align the beamsplitter and two mirror arms so the recombined beams overlap on the screen; fine-tune mirror tilt until circular fringes appear. Move the adjustable mirror by a known small amount and count fringes passing a point — each fringe corresponds to a λ/2 mirror displacement, letting you back-calculate λ or measure tiny displacements.",
+    "expected": "Fringe count N for displacement d: d = N·λ/2.",
+    "difficulty": "Moderate-high / $30–80 for a beamsplitter, mirrors, and a fine adjustment stage; alignment is the hard part, expect patience."
+  },
+  {
+    "id": "3-2",
+    "tier": 3,
+    "name": "Mach–Zehnder Interferometer",
+    "description": "Similar to Michelson but with two beamsplitters and no retro-reflection, giving two separate output ports useful for phase-object imaging.",
+    "principle": "Two-path interference, phase-contrast imaging of transparent objects (e.g., heat shimmer, a candle flame's hot air).",
+    "equipment": "Laser, two beamsplitters, two mirrors, beam-expanding lens, rigid mounts, screen.",
+    "method": "Build a square/rectangular light path: beamsplitter 1 splits the beam into two arms, each reflects off a mirror, and beamsplitter 2 recombines them onto a screen. Introduce a transparent phase object (hot air above a candle, a heated glass plate) in one arm and watch the fringe pattern distort, revealing invisible phase variations as visible fringe shifts.",
+    "difficulty": "Moderate-high / $40–90, more alignment-sensitive than the Michelson."
+  },
+  {
+    "id": "3-3",
+    "tier": 3,
+    "name": "Fabry–Pérot Etalon / Resonant Cavity",
+    "description": "Two parallel partially-reflective surfaces form a cavity that only transmits strongly at wavelengths satisfying a resonance condition, producing sharp bright rings/fringes.",
+    "principle": "Multiple-beam interference, cavity finesse (qualitative), the physical basis of laser cavities and precision wavelength filters.",
+    "equipment": "Two parallel partially-silvered mirrors or glass plates with reasonably flat/parallel surfaces held a fixed small gap apart (spacers), expanded laser or LED source, screen.",
+    "method": "Shine light through the aligned cavity and observe concentric interference rings (Haidinger fringes) that are much sharper than simple two-beam interference; slightly tilting/tuning the gap changes the ring pattern.",
+    "difficulty": "Moderate-high / $20–60 depending on mirror quality; true research-grade finesse needs precision optics, but a qualitative demo is achievable with cheap partially-reflective glass."
+  },
+  {
+    "id": "3-4",
+    "tier": 3,
+    "name": "Precision Double-Slit Interference & Wavelength Calculation",
+    "description": "Two coherent slits create an interference pattern whose fringe spacing depends on wavelength, slit separation, and screen distance.",
+    "principle": "Young's double-slit equation: fringe spacing ∆y = λL/d.",
+    "equipment": "Laser pointer, a commercially printed or home-etched double slit (two closely spaced slits, ~0.1–0.3 mm apart — can be made by scratching two parallel lines through black paint on glass, or using printed slit slides), screen, ruler, measuring tape.",
+    "method": "Shine the laser through the slits onto a distant screen (1–3 m away), measure fringe spacing precisely, and solve for λ given d and L (or solve for d if λ is known from the laser's spec).",
+    "difficulty": "Low-moderate / $10–25 for a quality printed double-slit slide."
+  },
+  {
+    "id": "3-5",
+    "tier": 3,
+    "name": "Diffraction-Grating Spectroscopy of Real Sources",
+    "description": "A calibrated grating spectrometer resolves individual emission lines, letting you identify elements/gases by their spectral fingerprints.",
+    "principle": "Atomic emission spectra, spectral line identification.",
+    "equipment": "Precision diffraction grating (known lines/mm), a built spectrometer box with slit and protractor scale (upgrade of the Tier-2 CD spectrometer), access to varied sources: CFL/fluorescent tube, sodium vapor lamp, neon sign, white LED, incandescent bulb.",
+    "method": "Record the angular positions of bright lines for each source, convert to wavelengths via the grating equation, and compare to known reference spectra (e.g., sodium's characteristic yellow doublet near 589 nm, mercury/fluorescent lines in the blue-green-violet, neon's red-orange lines).",
+    "difficulty": "Low-moderate / $15–30 for a quality grating + enclosure materials."
+  },
+  {
+    "id": "3-6",
+    "tier": 3,
+    "name": "Photoelastic Stress Analysis",
+    "description": "Mechanically stressed transparent plastics become temporarily birefringent, and viewing them between crossed polarizers reveals colorful stress-contour maps.",
+    "principle": "Stress-induced birefringence, photoelasticity (used in real mechanical engineering).",
+    "equipment": "Two polarizing sheets, clear plastic samples (protractor, ruler, CD case, plastic cutlery — all good test subjects), white light source, (optional) a simple loading jig/clamp to bend a plastic strip.",
+    "method": "Sandwich the plastic object between the two crossed polarizers in front of a light source; flex or load the plastic and watch colorful fringe patterns ('stress lines') appear and shift, showing where internal stress concentrates.",
+    "difficulty": "Low / $5–10 (reuses Tier-2 polarizers)."
+  },
+  {
+    "id": "3-7",
+    "tier": 3,
+    "name": "Polarimetry — Optical Rotation of Sugar Solutions",
+    "description": "Chiral molecules like sucrose rotate the plane of polarized light passing through them, by an amount proportional to concentration and path length.",
+    "principle": "Optical activity, basis of real polarimeters/saccharimeters used in the sugar industry.",
+    "equipment": "Two polarizers, a clear tube/cuvette (e.g., a tall clear glass or graduated cylinder), sugar (sucrose) solution at known concentrations, monochromatic-ish light source (single-color LED preferred over white for consistent results), protractor-marked polarizer mount.",
+    "method": "Cross the polarizers for darkness with water in the tube, then replace with sugar solution and rotate the analyzer to find the new angle of darkness — that rotation angle is proportional to sugar concentration. Repeat at several concentrations to build a calibration curve.",
+    "difficulty": "Low-moderate / $10–20."
+  },
+  {
+    "id": "3-8",
+    "tier": 3,
+    "name": "Faraday Effect (Magneto-Optic Rotation)",
+    "description": "A strong magnetic field aligned with a light beam passing through certain glasses rotates the plane of polarization.",
+    "principle": "Magneto-optic coupling, basis of optical isolators.",
+    "equipment": "A strong neodymium magnet or solenoid/electromagnet, a sample with high Verdet constant (dense flint glass, or a Faraday-rotator glass rod if purchasable), two polarizers, laser.",
+    "method": "Cross the polarizers for darkness, insert the glass sample in the beam path inside/near the magnetic field, and observe a small amount of light leaking through, indicating the field rotated the polarization slightly; reversing field direction reverses the rotation sense.",
+    "difficulty": "Moderate-high / $20–50 for a strong magnet and suitable glass; effect is subtle with ordinary glass (low Verdet constant) — manage expectations, a dedicated Faraday rotator glass gives a much clearer result."
+  },
+  {
+    "id": "3-9",
+    "tier": 3,
+    "name": "Laser Speckle Pattern Analysis",
+    "description": "Coherent laser light scattered off a rough surface interferes randomly, producing a grainy 'speckle' pattern that shifts with surface motion.",
+    "principle": "Coherence effects, speckle metrology basics (used in vibration/deformation sensing).",
+    "equipment": "Laser pointer, rough diffuse surface (frosted glass, paper, wall), screen or camera (phone camera works), optional motorized stage/speaker to vibrate the surface.",
+    "method": "Shine the laser on the rough surface and photograph the speckled reflection on a screen; slightly move the surface or vary observation distance and note the speckle pattern change — attach the surface to a speaker playing a low tone and watch the speckle pattern blur/decorrelate in sync with vibration.",
+    "difficulty": "Low / $0–10, mostly reuses existing laser."
+  },
+  {
+    "id": "3-10",
+    "tier": 3,
+    "name": "Basic Transmission Hologram",
+    "description": "Interference between a reference beam and a beam reflected off an object records both amplitude and phase information on film, letting the 3D wavefront be reconstructed later.",
+    "principle": "Holographic recording and reconstruction, coherence requirements.",
+    "equipment": "A single-frequency, coherent laser diode (a cheap laser pointer has limited coherence length — a laser diode module rated for holography, or a HeNe laser if accessible, works far better), holographic film or photopolymer plate (e.g., 'Litiholo' DIY hologram kits are purpose-made for this), a very stable, vibration-isolated setup (heavy table, sandbox, or a thick slab on inflated inner tubes), small simple object (coin, small figurine), beam-splitting/expanding optics, dark room, processing chemicals (if using silver-halide film) or exposure-only developing (if using self-developing photopolymer).",
+    "method": "Split the laser beam into an object beam (illuminating the subject) and a reference beam (striking the film directly), ensure both path lengths are nearly equal and the whole setup is rock-stable (even footsteps can ruin an exposure), expose the film for the required time, then develop/view it under laser or point-source light to see the reconstructed 3D image.",
+    "difficulty": "Moderate-high / $40–100 for a DIY holography kit (recommended over fully scratch-built for a first attempt) — this is the most finicky Tier-3 experiment; vibration isolation matters more than any other factor."
+  },
+  {
+    "id": "3-11",
+    "tier": 3,
+    "name": "Optical Tweezers (Micro-Trapping) — Feasibility Build",
+    "description": "A tightly focused laser beam can exert enough radiation pressure/gradient force to trap and move micron-scale particles.",
+    "principle": "Radiation pressure, gradient-force optical trapping (real optical tweezers require a high-NA microscope objective and are hard to fully replicate at home).",
+    "equipment": "A high numerical-aperture microscope objective (borrowed/used, 40–100x oil immersion ideally), a stable laser (ideally >50 mW, single mode), a microscope body or improvised optical path to view the sample, microscope slide with a dilute suspension of micron-sized polystyrene beads or even water-suspended pollen/yeast, XY translation stage.",
+    "method": "Focus the laser tightly through the high-NA objective into the sample chamber; look for a bead becoming 'stuck' near the focal point and following slow stage movements rather than drifting with Brownian motion/flow. Expect this to be genuinely difficult without lab-grade optics — treat it as a stretch goal.",
+    "difficulty": "High / $100+ and significant difficulty — realistically needs a decent used microscope objective; many hobbyists find this the hardest entry on this list to get working convincingly."
+  },
+  {
+    "id": "3-12",
+    "tier": 3,
+    "name": "DIY Spectrophotometer (Beer–Lambert Law)",
+    "description": "The amount of light a colored solution absorbs is proportional to its concentration and the path length through it.",
+    "principle": "Beer–Lambert law, A = ε·c·l, used throughout real chemistry/biology labs.",
+    "equipment": "A built spectrometer/monochromator (grating + slit box from Tier 2/3), a stable broadband light source, cuvette or small clear container, a calibrated light sensor (photodiode or phone camera with a fixed app, or an LDR + multimeter), colored solutions at several known dilutions (food dye in water works well).",
+    "method": "Measure transmitted intensity through the empty cuvette (I0) and through each dilution (I); compute absorbance A = log10(I0/I) and plot against concentration — should be linear, letting you later determine an unknown concentration from its absorbance.",
+    "difficulty": "Moderate / $15–40, good bridge into Tier 4 if you add a microcontroller-read sensor."
+  },
+  {
+    "id": "4-1",
+    "tier": 4,
+    "name": "ESP32/Arduino Automated Optical Bench",
+    "description": "Replace manual protractor-and-stopwatch measurement with a motorized rotation stage and a logged photodiode/light sensor, turning any angle-dependent experiment (Malus's law, Brewster's angle, grating spectra) into an automated sweep with a recorded dataset.",
+    "principle": "Automated data acquisition for optics experiments; a reusable platform for everything above.",
+    "equipment": "ESP32 or Arduino, a stepper motor + driver (e.g., 28BYJ-48 + ULN2003, or NEMA17 + A4988 for more torque/precision) and a simple 3D-printed/cardboard rotation mount, a photodiode or LDR with an op-amp/ADC front end (or a breakout like BPW34 + transimpedance amp), SD card module or USB serial logging, laptop for data collection/plotting (Python/matplotlib).",
+    "method": "Mount the polarizer/sample on the stepper shaft; have the microcontroller step through a full rotation in fixed increments, pausing briefly at each step to sample the photodiode (averaging several readings to reduce noise), and log angle + intensity pairs. Pull the log into a notebook and overlay theoretical curves (cos2θ, grating orders, etc.).",
+    "difficulty": "Moderate / $20–50 if you don't already own motor/driver/sensor parts — this is the highest-leverage Tier-4 build since it upgrades many earlier experiments at once."
+  },
+  {
+    "id": "4-2",
+    "tier": 4,
+    "name": "4f Fourier-Optics Spatial Filtering System",
+    "description": "Two lenses in a '4f' configuration physically perform a 2D Fourier transform of an image at the shared focal plane, where spatial frequencies can be selectively blocked or passed (spatial filtering).",
+    "principle": "Fourier optics, spatial frequency filtering (e.g., edge enhancement, noise removal), the optical analog of frequency-domain image processing.",
+    "equipment": "Expanded, collimated coherent laser beam, two identical convex lenses (focal length f), a printed high-contrast transparency as the input object (e.g., a fine grid or text slide), adjustable iris/aperture or small opaque stops as spatial filters, screen, optical rail for precise f-spacing.",
+    "method": "Place the input transparency at the front focal plane of lens 1; at the back focal plane (= front focal plane of lens 2) you get the optical Fourier transform of the object as a diffraction pattern — place filters here (block high frequencies for a blurred/smoothed output, block the central DC spot for edge-enhanced output); lens 2 reconstructs the filtered image on the screen at its back focal plane.",
+    "difficulty": "Moderate-high / $30–70 and the most alignment-critical build on this list besides holography — budget real patience for getting focal planes exactly right."
+  },
+  {
+    "id": "4-3",
+    "tier": 4,
+    "name": "Polarization 'Quantum Eraser' Analog (Classical, Educational)",
+    "description": "While true single-photon which-path/eraser experiments need single-photon sources and detectors, you can build a classical analog using strongly attenuated laser light and polarizers to illustrate the which-path-information-vs-interference trade-off conceptually.",
+    "principle": "Conceptual link between distinguishability and interference visibility (note: this is an educational classical analog, not a genuine quantum demonstration — be upfront about that limitation when presenting results).",
+    "equipment": "Double-slit setup from Tier 3, two polarizers placed over each slit at orthogonal orientations ('which-path marker'), a third polarizer placed after both slits at 45° (the 'eraser'), screen.",
+    "method": "With no polarizers, record the normal interference pattern. Add orthogonal polarizers over each slit (marking which slit the light 'came from') and note the interference fringes disappear, leaving only two overlapping single-slit patterns. Insert the 45° analyzer polarizer after the slits and show the interference fringes partially reappear, since the which-path information is now scrambled.",
+    "difficulty": "Low / reuses Tier-3 double-slit + extra polarizers ($5–10)."
+  },
+  {
+    "id": "4-4",
+    "tier": 4,
+    "name": "Single-Photon-Level Detection (SPAD/Avalanche Photodiode)",
+    "description": "Dedicated single-photon avalanche diode (SPAD) modules can detect individual photon arrivals, the entry point into genuine quantum-optics experiments (photon counting statistics, coincidence counting).",
+    "principle": "Photon counting, shot noise, (with two detectors and a beamsplitter) basic photon coincidence/anti-coincidence measurements.",
+    "equipment": "A commercial SPAD module or compact PMT module (these are specialized, sometimes available secondhand from scientific surplus or hobbyist quantum-optics suppliers), heavily attenuated LED/laser source (neutral-density filters to get down to very low photon flux), oscilloscope or fast digital counter, dark enclosure.",
+    "method": "Attenuate a source until average photon arrival rate is low enough for individual avalanche pulses to be resolved on the counter/scope; record pulse statistics over time and compare to Poissonian photon-counting statistics expected for a classical (coherent) light source.",
+    "difficulty": "High / $80–300+ depending on the SPAD module sourced — this is a genuine step up in budget and difficulty, optional for anyone wanting to go past purely classical optics."
+  },
+  {
+    "id": "4-5",
+    "tier": 4,
+    "name": "Low-Coherence (OCT-style) Interferometry — Feasibility Build",
+    "description": "Using a broadband/low-coherence source (rather than a laser) in a Michelson interferometer, interference fringes only appear when both arm lengths match to within the source's short coherence length — the core principle behind Optical Coherence Tomography.",
+    "principle": "Coherence length, depth-selective interference (a simplified, much lower-resolution analog of medical OCT).",
+    "equipment": "A broadband LED or superluminescent-like source (a standard white LED has reasonably short coherence length and works for a basic demo), the Michelson interferometer build from Tier 3, a sample with layered reflective surfaces (e.g., a stack of thin glass coverslips) on the sample arm, precision linear stage for scanning arm length.",
+    "method": "Scan the reference-arm mirror position and watch for brief bursts of fringe visibility only when the two arm lengths match a reflecting layer's position within the source's coherence length — mapping fringe-burst positions against stage position gives a rough 'depth profile' of the sample's reflective layers.",
+    "difficulty": "Moderate-high / builds on Tier-3 Michelson + $10–20 for a suitable broadband source and translation stage; true medical-grade OCT resolution (microns) is out of reach at home, but the principle is demonstrable at coarser scale."
+  },
+  {
+    "id": "4-6",
+    "tier": 4,
+    "name": "Laser Doppler Vibrometry (Speckle-Based)",
+    "description": "Tracking the laser speckle pattern reflected off a vibrating surface — or the Doppler-shifted beat frequency in an interferometer arm — lets you reconstruct the surface's vibration waveform without touching it.",
+    "principle": "Non-contact vibration sensing, Doppler effect in reflected coherent light, FFT-based signal analysis.",
+    "equipment": "Laser, Michelson-style interferometer or a simple self-mixing setup (laser pointer + photodiode watching the direct speckle reflection), vibrating test surface (small speaker cone with a piece of foil/paper glued on), photodiode + amplifier, microcontroller or sound card for fast sampling, software FFT (Python/Audacity-equivalent).",
+    "method": "Point the beam at the vibrating surface, sample the photodiode signal at a few kHz, and run an FFT on the captured waveform — compare the dominant detected frequency to the audio tone actually driving the speaker.",
+    "difficulty": "Moderate / $15–30 beyond earlier builds, mainly fast enough sampling/logging hardware."
+  },
+  {
+    "id": "4-7",
+    "tier": 4,
+    "name": "Moiré-Pattern Structured Illumination (Super-Resolution Concept Demo)",
+    "description": "Projecting a fine known grid pattern onto a sample and photographing the resulting moiré beat pattern with a camera reveals spatial-frequency information beyond the camera's native resolution — the conceptual seed of structured-illumination microscopy (SIM).",
+    "principle": "Moiré beating, the frequency-mixing trick behind real super-resolution microscopy (full SIM reconstruction software is complex; this demonstrates the underlying optical principle only).",
+    "equipment": "A fine-pitched printed or projected grid pattern, a projector or a grid-patterned slide + light source, a sample with its own fine periodic structure (a second printed grid, fine fabric mesh, or a diffraction grating), camera (phone works), basic image-processing software.",
+    "method": "Overlay the projected grid onto the sample's own periodic structure at a slight angle/pitch mismatch and photograph the resulting coarse moiré fringes — which encode information about the fine structure at a visible, lower-frequency scale; shift the projected grid phase/angle across several shots to see the moiré pattern shift predictably.",
+    "difficulty": "Low-moderate / $0–20 (printed transparencies + any projector/strong light you have)."
+  },
+  {
+    "id": "4-8",
+    "tier": 4,
+    "name": "Complete Li-Fi Link with Modulation & Decoding (ESP32)",
+    "description": "Expand the Tier-2 light-communication demo into a full duplex-capable, microcontroller-driven optical data link with measurable bandwidth and bit-error behavior.",
+    "principle": "Optical wireless communication engineering: modulation schemes (OOK, PWM), bandwidth vs distance/ambient light trade-offs.",
+    "equipment": "Two ESP32 boards, LED or laser diode driver circuit (transistor + current-limiting resistor, or dedicated laser diode driver), photodiode + transimpedance amplifier front end, basic serial protocol code (UART-over-light).",
+    "method": "Encode serial data as on-off keying (OOK) pulses on the LED/laser, transmitted and received by the two ESP32s over distances of 0.5–5 m; measure maximum reliable baud rate, test performance in different ambient light levels, and try adding simple error-checking (checksum) to quantify bit-error rate at increasing distance/ambient brightness.",
+    "difficulty": "Moderate / $15–35 beyond Tier-2 parts, mainly a second microcontroller + driver/receiver circuitry."
+  },
+  {
+    "id": "4-9",
+    "tier": 4,
+    "name": "ML-Assisted Spectral Material Classifier",
+    "description": "Combine the DIY spectrometer (Tier 3) with a microcontroller-logged sensor and a small trained classifier to identify materials/liquids from their reflected or transmitted spectral signature.",
+    "principle": "Practical fusion of photonics and machine learning — a genuinely research-adjacent project.",
+    "equipment": "DIY grating spectrometer with a linear sensor or scan-and-log photodiode setup (or a low-cost spectral sensor IC such as AS7341/AS7262), ESP32/Raspberry Pi for logging, laptop with Python (scikit-learn or similar) for training a simple classifier, several test materials/liquids with visibly or spectrally distinct signatures (colored liquids, different plastics, fruits at different ripeness).",
+    "method": "Collect labeled spectral readings for each sample class (many repeats, varying lighting conditions for robustness), train a basic classifier (k-NN or small decision tree is enough to start), then test on new unlabeled samples and report classification accuracy — iterate on which spectral features (wavelength bins) are most discriminative.",
+    "difficulty": "Moderate / $20–40 beyond the Tier-3 spectrometer, mostly software effort — a strong fit if you want to combine this sandbox with your existing ML/embedded-systems work."
+  },
+  {
+    "id": "4-10",
+    "tier": 4,
+    "name": "2D Photonic-Crystal-Like Diffraction Stack",
+    "description": "Stacking multiple diffraction gratings or periodic structures (e.g., layered CDs, or printed 2D dot/hole arrays) at controlled spacing produces complex, direction-dependent diffraction behavior analogous to simple photonic crystals/bandgap materials.",
+    "principle": "Periodic optical structures, qualitative photonic bandgap concepts.",
+    "equipment": "Multiple diffraction gratings or printed fine periodic transparency patterns, precise spacers to control stack separation, laser, screen.",
+    "method": "Shine the laser through a single grating and record the diffraction pattern, then stack a second identical grating at varying angles and separations, recording how the pattern changes (new combination spots appear/disappear) — relate this qualitatively to how periodic dielectric stacks control which wavelengths/directions of light can propagate.",
+    "difficulty": "Low-moderate / $10–25 for extra grating sheets/spacers."
+  },
+  {
+    "id": "4-11",
+    "tier": 4,
+    "name": "Scaled Michelson 'Gravitational-Wave-Detector' Analog (Educational Only)",
+    "description": "LIGO is, at its core, an extremely refined, kilometer-scale, vibration-isolated Michelson interferometer. Building and deliberately perturbing your Tier-3 Michelson (e.g., tapping the table, playing bass tones nearby) visually demonstrates — at a vastly less sensitive scale — the same basic sensing principle LIGO uses.",
+    "principle": "Conceptual bridge from a tabletop interferometer to real gravitational-wave detection (purely educational — this setup has nowhere near the sensitivity required to detect anything beyond mechanical vibration/audio in the room).",
+    "equipment": "The Tier-3 Michelson interferometer build, a speaker or mechanical tapping source nearby, (optional) photodiode + oscilloscope/sound card to record fringe-intensity fluctuations over time instead of relying on eyeballing the screen.",
+    "method": "With the interferometer tuned to a mid-fringe (steepest-slope) operating point, play a known audio tone near the table or tap it rhythmically, and watch (or record with a photodiode) the fringe pattern flicker in response to vibration transmitted through the table/air — discuss how LIGO instead isolates against exactly this kind of environmental noise to detect genuine spacetime strain.",
+    "difficulty": "Low / reuses Tier-3 Michelson build entirely."
+  }
+]

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexpo — Experimental laboratory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>Lexpo</strong></div>
+    <nav id="modes" class="modes" aria-label="Experiment workspace">
+      <button data-mode="optics" class="active">Optics</button>
+      <button data-mode="experiments">Experiments</button>
+      <button data-mode="mechanics">Mechanics</button>
+      <button data-mode="chemistry">Chemistry</button>
+      <button data-mode="math">Mathematics</button>
+      <button data-mode="phet">PhET</button>
+    </nav>
+    <div class="top-actions"><button id="save" class="small-button" title="Save project to this computer">Save</button><button id="export" class="small-button" title="Export project file">Export</button><button id="import" class="icon-button" title="Open a project file">↥</button><input hidden type="file" id="file" accept=".json,application/json"></div>
+  </header>
+  <main class="workbench">
+    <aside class="sidebar left-panel">
+      <div class="panel-heading"><span class="eyebrow">WORKSPACE</span><button id="reset" class="icon-button" title="Reset experiment">↻</button></div>
+      <div id="library"></div>
+      <div class="left-bottom"><span class="eyebrow">EXPERIMENTS</span><div id="presets"></div></div>
+    </aside>
+    <section class="center-panel">
+      <div class="workspace-title"><div><h1 id="workspace-name">Optical bench</h1></div><div class="view-tabs" id="view-tabs"><button data-view="2d" class="active">2D</button><button data-view="3d">3D</button><button data-view="eyebox" hidden>Eyebox</button><button data-view="observer" hidden>Observer</button></div></div>
+      <div class="viewport" id="viewport">
+        <div class="viewport-toolbar"><div class="view-label"><span id="view-caption">Top view</span></div><div class="canvas-controls"><button id="grid" class="icon-button selected" title="Toggle grid">▦</button><button id="zoom-out" class="icon-button" title="Zoom out">−</button><button id="zoom-in" class="icon-button" title="Zoom in">+</button><button id="fit" class="icon-button" title="Reset camera">⊙</button></div></div>
+        <canvas id="scene" aria-label="Interactive experiment view"></canvas>
+        <div class="view-hint" id="view-hint">Drag objects to reposition · Scroll to zoom</div>
+        <div class="scale" id="scale"><i></i> 100 mm</div>
+      </div>
+      <div class="playbar"><div class="play-actions"><button id="play" class="primary-button">▶ <span>Run simulation</span></button><button id="stop" class="icon-button" title="Reset playback">■</button><span class="line-divider"></span><span id="simulation-state" class="state">Ready</span></div><div class="play-data" id="play-data"></div></div>
+      <div class="results" id="results"></div>
+    </section>
+    <aside class="sidebar right-panel"><div class="panel-heading"><span class="eyebrow">INSPECTOR</span><span id="inspector-count" class="counter"></span></div><div id="inspector"></div><div class="right-bottom" id="environment"></div></aside>
+  </main>
+  <footer><span>Lexpo 0.2.0</span><span id="status" role="status"></span></footer>
+  <div id="toast" role="status"></div>
+  <script src="runtime.js"></script>
+  <script src="engineering.js"></script>
+  <script src="phet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
