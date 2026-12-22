@@ -13,6 +13,7 @@ import webbrowser
 
 import experiments
 import science
+import labchem
 from science import chemistry, formula, number, evaluate, expression, MATH, CONSTANTS, OPS
 import phet_library
 
@@ -49,8 +50,8 @@ class Handler(SimpleHTTPRequestHandler):
             super().log_message(format, *args)
 
     def do_GET(self):
-        if self.path in ('/api/experiments', '/api/phet'):
-            payload = experiments.catalog() if self.path == '/api/experiments' else {'simulations':phet_library.CATALOG,'available':phet_library.available()}
+        if self.path in ('/api/experiments', '/api/phet', '/api/laboratory/catalog'):
+            payload = experiments.catalog() if self.path == '/api/experiments' else labchem.catalog() if self.path == '/api/laboratory/catalog' else {'simulations':phet_library.CATALOG,'available':phet_library.available()}
             response = json.dumps(payload, ensure_ascii=False).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -64,6 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
         routes = {"/api/optics": optics, "/api/mechanics": mechanics,
                   "/api/formula": formula, "/api/chemistry": chemistry,
                   "/api/equations": science.resolve_equations,
+                  "/api/laboratory/action": labchem.action,
+                  "/api/laboratory/spectrum": labchem.spectrum,
                   "/api/experiment": experiments.run_experiment, "/api/sweep": experiments.sweep,
                   "/api/phet/download": lambda data:phet_library.download(data.get('id')),
                   "/api/phet/launch-java": lambda data:phet_library.launch_java(data.get('id'))}

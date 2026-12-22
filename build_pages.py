@@ -92,7 +92,7 @@ def main():
     # Only the static build carries the WebAssembly and browser-hosted Python runtime.
     html = DEST / 'index.html'
     html.write_text(html.read_text(encoding='utf-8').replace('<meta charset="utf-8">','<meta charset="utf-8">\n  <meta name="lexpo-runtime" content="browser">'),encoding='utf-8')
-    for name in ('science.py', 'experiments.py'):
+    for name in ('science.py', 'experiments.py', 'labchem.py'):
         shutil.copy2(ROOT/name, DEST/name)
     shutil.copy2(ROOT/'target'/'wasm32-unknown-unknown'/'release'/'lexpo_engine.wasm',DEST/'lexpo_engine.wasm')
     shutil.copytree(pyodide, DEST/'pyodide')

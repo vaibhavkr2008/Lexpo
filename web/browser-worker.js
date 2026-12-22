@@ -21,8 +21,9 @@ async function loadPython() {
   if (!pythonPromise) pythonPromise = (async () => {
     const python = await loadPyodide({indexURL: new URL('pyodide/', self.location.href).href});
     const rust = await loadRust();
-    const source = await (await fetch('science.py')).text();
+    const [source, laboratory] = await Promise.all([fetch('science.py').then(r=>r.text()),fetch('labchem.py').then(r=>r.text())]);
     python.FS.writeFile('/home/pyodide/science.py', source);
+    python.FS.writeFile('/home/pyodide/labchem.py', laboratory);
     python.registerJsModule('lexpo_web', {
       rust_text: input => {
         const bytes = new TextEncoder().encode(input);
@@ -36,7 +37,7 @@ async function loadPython() {
     python.runPython(`
 import sys
 sys.path.insert(0, '/home/pyodide')
-import json, math, science
+import json, math, science, labchem
 from lexpo_web import rust_text
 
 def rust_rows(command):
@@ -55,6 +56,9 @@ def browser_dispatch(path, payload):
     elif path == '/api/formula': result = science.formula(data)
     elif path == '/api/chemistry': result = science.chemistry(data)
     elif path == '/api/equations': result = science.resolve_equations(data)
+    elif path == '/api/laboratory/catalog': result = labchem.catalog()
+    elif path == '/api/laboratory/action': result = labchem.action(data)
+    elif path == '/api/laboratory/spectrum': result = labchem.spectrum(data)
     elif path == '/api/experiments': result = experiments.catalog()
     elif path == '/api/experiment': result = experiments.run_experiment(data)
     elif path == '/api/sweep': result = experiments.sweep(data)

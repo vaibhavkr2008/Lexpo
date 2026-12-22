@@ -14,18 +14,18 @@ Lexpo builds its Rust engine and opens the workspace at `http://127.0.0.1:8118`.
 
 To build the static edition locally, install the Rust `wasm32-unknown-unknown` target and run `python build_pages.py`. The build produces `site-build/`, which includes the browser runtime and cached simulation assets. The GitHub Pages workflow builds and deploys this directory on pushes to `main`.
 
-## Experiments available in version 0.3
+## Experiments available in version 0.4
 
 | Workspace | Capabilities |
 | --- | --- |
 | Optics | Parallel and divergent ray sources, individual visible wavelengths and white light, convex and concave lenses, custom lens profiles and glass polygons, prisms, mirrors, detectors and apertures. |
 | Mechanics | Projectile motion with gravity, quadratic air resistance, air density, wind, mass, drag coefficient, cross-sectional area and ground restitution. |
-| Chemistry | Idealized first-order, bimolecular and reversible reaction kinetics, concentration curves, and temperature-dependent forward rate constants. |
+| Chemistry | Configurable wet laboratory with movable glassware, 32 stock chemicals, custom solutes, instruments, titration, precipitation, filtration, gas collection, calorimetry, spectroscopy and electrochemical cells. Includes first-order, bimolecular and reversible kinetics in a separate workspace. |
 | Mathematics | Evaluate formulas, define variables and constants, graph functions, and assign a computed value to an experiment parameter. |
 | Experiment library | All 52 experiments from the Light Experiments Sandbox Guide, with adjustable model inputs, equipment lists, detector plots or images, parameter sweeps and measurement CSV export. |
 | NETRA | Directional output coupler, field angle, eye relief, horizontal pupil collection, clear transmission and an assumed world-side leakage budget. Geometry, eyebox and observer views. |
 | Engineering | Gaussian beams, imaging MTF, electrical RC filters, cantilever deflection, transient heat transfer and pipe flow. |
-| PhET | 125 official physics simulation entries, including all 114 distinct simulation pages in the current physics filter. 74 regular HTML5 files, 45 Java JARs and 6 Flash SWFs are cached locally. |
+| PhET | 190 entries across physics, chemistry, biology, Earth and space science, and mathematics. 129 HTML5 files, 53 Java JARs and 8 Flash SWFs are cached locally. |
 
 Select an element on the optical bench or in the object list to edit its properties. Custom lenses use two editable signed parabolic surface profiles, and custom polygons accept arbitrary vertex pairs. The bench also includes beam splitters, transmission filters, linear polarizers, curved mirrors, ray-grating orders and waveguides. Use 2D mode to move the elements and 3D mode to orbit the scene. Simulations update when parameters change.
 
@@ -49,6 +49,14 @@ Open **Equations** in Advanced mode or use the **ƒx** control beside a numerica
 Equation bindings run in list order using the base project values and previously evaluated aliases such as `object_2_angle` and `mechanics_speed`. Lengths in the optical bench are millimetres, and time is seconds. Formulas are evaluated by a restricted mathematical-expression interpreter, not arbitrary executable code. The solver uses finite grids and integration steps, so high-gradient index fields, sharp geometry and stiff dynamics require checking numerical convergence. The ray model remains two-dimensional, even with the 3D scene view.
 
 Select a detector to view relative received power, hit count, spot centroid and RMS spot width. The measurements use weighted geometric ray impacts; they do not model optical phase or sensor electronics. Export its hits and wavelengths as CSV.
+
+### Chemistry laboratory
+
+Open **Chemistry** and choose a prepared experiment or an empty laboratory. Add equipment from the inventory and arrange it on the bench. Select a vessel to prepare a stock solution, add a dry reagent or add an indicator. Transfers conserve the sample's volume and constituent amounts. A funnel retains precipitated solids while transferring liquid, and a burette records a sequence of pH readings during titration. Add a hot plate, gas syringe, spectrometer, voltmeter or other measuring instrument to perform the corresponding operations. The Data view displays titration curves, spectra and measurement history; export the readings as CSV.
+
+Advanced mode allows new model solutes with adjustable molar mass, density and optical properties, and custom stoichiometric reactions between those solutes with a specified conversion and reaction enthalpy. The lab state, inventory, measurements and custom definitions are stored with the project. The **Reaction kinetics** workspace provides time-dependent concentration and custom rate-law experiments.
+
+The bench uses ideal aqueous charge and component balances, acid dissociation constants at 25 °C, a finite set of ideal solubility products, limiting conductivity estimates, representative absorption bands and a lumped heat-transfer model. Electrochemical readings use metal/ion reduction potentials and the Nernst equation for two half-cells at open circuit. Activity coefficients, complex formation, electrode kinetics, and general reaction prediction are outside this model. Measurements at concentrated or strongly nonideal conditions should be treated as qualitative. Reference material includes [acid–base titration](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations), [solubility equilibria](https://openstax.org/books/chemistry-2e/pages/15-summary) and [electrochemical cell potentials](https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium).
 
 ### Named projects and accounts
 
@@ -82,5 +90,6 @@ The original regular HTML simulation files are used unmodified under PhET's [non
 - `engine/main.rs` — dependency-free Rust numerical engine.
 - `lexpo.py` — local HTTP interface, formula evaluator, and kinetic models.
 - `experiments.py` — experiment model registry, calculations, instrument outputs and parameter sweeps.
+- `labchem.py` — configurable aqueous laboratory, solution chemistry, instruments and bench operations.
 - `phet_library.py` — official simulation cache and Java launching.
 - `web/` — interactive desktop-style interface and canvas visualization.

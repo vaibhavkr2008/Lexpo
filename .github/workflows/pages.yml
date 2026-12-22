@@ -36,6 +36,7 @@ jobs:
             web/ruffle
             .pages-cache
           key: lexpo-browser-assets-${{ hashFiles('web/phet-catalog.json', 'build_pages.py', 'phet_library.py') }}
+          restore-keys: lexpo-browser-assets-
       - run: python build_pages.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

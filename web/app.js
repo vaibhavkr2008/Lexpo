@@ -12,7 +12,7 @@ const types = {
   polygon: ['Custom polygon', '⬡', 'GLASS'], aperture: ['Aperture', '║', 'STOP'],
   beamsplitter: ['Beam splitter', '╳', 'SPLIT'], filter: ['Spectral filter', '▤', 'FILTER'], polarizer: ['Polarizer', '▥', 'POL'], grating: ['Grating', '▦', 'WAVE'], curved: ['Curved mirror', ')', 'REFLECT'], waveguide: ['Waveguide', '▱', 'TIR']
 };
-const titles = { experiments: 'Experiments', phet: 'PhET simulations', optics: 'Optical bench', mechanics: 'Motion laboratory', chemistry: 'Reaction laboratory', math: 'Mathematical workspace' };
+const titles = { wetlab: 'Chemistry laboratory', experiments: 'Experiments', phet: 'PhET simulations', optics: 'Optical bench', mechanics: 'Motion laboratory', chemistry: 'Reaction kinetics', math: 'Mathematical workspace' };
 const defaults = {
   mechanics: { speed: 25, angle: 42, height: 2, mass: 0.5, gravity: 9.80665, density: 1.225, drag: .47, area: .012, wind: 0, duration: 12, restitution: .2 },
   chemistry: { reaction: 'bimolecular', a: 1, b: 1, c: 0, rate: .8, reverse: .1, temperature: 298.15, activation: 20, duration: 10 },
@@ -69,6 +69,7 @@ const num = (key, label, obj, min, max, step = 'any', unit = '') => field(key, l
 function getSelected() { return project.objects.find(o => o.id === selected); }
 function renderLibrary() {
   $('presets').parentElement.hidden = false;
+  if (project.mode === 'wetlab') { renderWetLibrary(); return; }
   if (project.mode === 'experiments') { renderLabLibrary(); return; }
   if (project.mode === 'phet') { renderPhetLibrary(); return; }
   if (project.mode === 'optics') {
@@ -76,12 +77,13 @@ function renderLibrary() {
     $('presets').innerHTML = `<div class="preset-list">${[['focus','Lens focusing'],['spectrum','Prism dispersion'],['divergence','Beam divergence'],['reflection','Mirror reflection'],['splitting','Beam splitter'],['polarization','Polarization'],['grating','Diffraction grating'],['waveguide','TIR waveguide'],['empty','Empty bench']].filter(([id])=>uiLevel==='advanced'||starterPresets.has(id)).map(([id,name])=>`<button class="preset" data-preset="${id}">${name}<span>↗</span></button>`).join('')}</div>`;
   } else {
     const info = { mechanics: ['Projectile dynamics', 'Configure initial velocity, gravity, mass, aerodynamic drag, wind and ground collisions.', [['earth','Earth · air resistance'],['vacuum','Vacuum trajectory'],['moon','Lunar gravity'],['wind','Strong crosswind']]], chemistry: ['Reaction kinetics', 'Explore concentration changes and the effect of temperature on reaction rates.', [['bimolecular','A + B → C'],['first','A → C'],['reversible','A ⇌ C']]], math: ['Formula workbench', 'Evaluate expressions with variables and constants, then plot them over a chosen domain.', [['kinematic','Projectile height'],['sine','Sine wave'],['lens','Thin-lens equation'],['decay','Exponential decay']]] }[project.mode];
-    $('library').innerHTML = `<div class="library-section">${starterGuide()}${section('Experiment')}<div class="object-row active"><span class="object-icon">${project.mode === 'mechanics' ? '↗' : project.mode === 'chemistry' ? '⚗' : 'ƒ'}</span><span class="object-name">${info[0]}</span></div><p class="help-text">${info[1]}</p></div>`;
+    $('library').innerHTML = `<div class="library-section">${starterGuide()}${project.mode==='chemistry'?'<button class="field-button" id="open-wetlab">Return to chemistry bench</button>':''}${section('Experiment')}<div class="object-row active"><span class="object-icon">${project.mode === 'mechanics' ? '↗' : project.mode === 'chemistry' ? '⚗' : 'ƒ'}</span><span class="object-name">${info[0]}</span></div><p class="help-text">${info[1]}</p></div>`;
     $('presets').innerHTML = `<div class="preset-list">${info[2].map(([id,name])=>`<button class="preset" data-preset="${id}">${name}<span>↗</span></button>`).join('')}</div>`;
   }
 }
 function renderInspector() {
   const mode = project.mode;
+  if(mode==='wetlab'){renderWetInspector();return;}
   if(mode==='experiments'){renderLabInspector();return;}
   if(mode==='phet'){renderPhetInspector();return;}
   $('inspector-count').textContent = mode === 'optics' ? `${project.objects.length} OBJECTS` : 'PARAMETERS';
@@ -162,6 +164,7 @@ function selectObject(id) { selected = id; renderLibrary(); renderInspector(); d
 function addObject(kind) { const o = makeObject(kind, {x: kind==='source'?-350:0,y: (project.objects.length%5-2)*25}); project.objects.push(o); selected=o.id; refresh(); }
 function loadPreset(name) {
   const mode = project.mode;
+  if(mode==='wetlab'){wetPreset(name==='reset'?project.wetlab?.preset||'blank':name);return;}
   if(mode==='experiments'){const item=labItem();if(item){labState().values=Object.fromEntries(item.params.map(p=>[p.key,p.default]));labState().sweep=null;labSweep=false;refresh();}return;}
   if(mode==='phet'){resetPhet();return;}
   if (mode === 'optics') { project.objects=opticsPreset(name); if(project.equations)project.equations.bindings=project.equations.bindings.filter(b=>!b.target.startsWith('object.'));if(project.optics.field)project.optics.field.enabled=false; selected=project.objects[1]?.id ?? project.objects[0]?.id; }
@@ -172,10 +175,10 @@ function loadPreset(name) {
 }
 function setMode(mode) {
   project.mode=mode; playing=false;time=0;zoom=1; view='2d';equationAnimation=false;resetDerived();updateEquationStrip();
-  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode||(mode==='chemistry'&&b.dataset.mode==='wetlab')));$('stop').textContent='■';$('stop').title='Reset playback';
   $('workspace-name').textContent=titles[mode]; $('viewport').classList.toggle('phet-viewport',mode==='phet'); if(mode!=='phet')hidePhet();setView('2d'); refresh();
 }
-function setView(v) { view=v; document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); $('view-tabs').hidden=project.mode==='phet'; if(project.mode!=='experiments'){for(const name of ['eyebox','observer'])$('view-tabs').querySelector(`[data-view="${name}"]`).hidden=true;} if(project.mode==='experiments'){updateLabViewTabs();draw();return;} const b=$('view-tabs').querySelector('[data-view="3d"]');b.hidden=false;b.textContent='3D';$('view-tabs').querySelector('[data-view="2d"]').textContent='2D';$('view-caption').textContent=v==='3d'?'3D view':project.mode==='optics'?'Top view':'Plot'; $('view-hint').textContent=v==='3d'?'Drag to rotate · Scroll to zoom':project.mode==='optics'?'Drag objects to reposition · Scroll to zoom':''; draw(); }
+function setView(v) { view=v; document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(project.mode==='wetlab'){setWetView();return;}$('wet-plot-controls').hidden=true;$('view-tabs').querySelector('[data-view=labdata]').hidden=true; $('view-tabs').hidden=project.mode==='phet'; if(project.mode!=='experiments'){for(const name of ['eyebox','observer'])$('view-tabs').querySelector(`[data-view="${name}"]`).hidden=true;} if(project.mode==='experiments'){updateLabViewTabs();draw();return;} const b=$('view-tabs').querySelector('[data-view="3d"]');b.hidden=false;b.textContent='3D';$('view-tabs').querySelector('[data-view="2d"]').textContent='2D';$('view-caption').textContent=v==='3d'?'3D view':project.mode==='optics'?'Top view':'Plot'; $('view-hint').textContent=v==='3d'?'Drag to rotate · Scroll to zoom':project.mode==='optics'?'Drag objects to reposition · Scroll to zoom':''; draw(); }
 
 function points(o) {
   if(o.generated)return o.generated;
@@ -218,7 +221,7 @@ let simulationRequests=0;
 async function simulate(version = ++requestId) {
   const mode=project.mode;simulationRequests++;
   try {
-    if(mode==='experiments'){await simulateLab(version);return;} if(mode==='phet'){await simulatePhet();return;} $('simulation-state').textContent='Computing…';
+    if(mode==='wetlab'){await simulateWetLab(version);return;} if(mode==='experiments'){await simulateLab(version);return;} if(mode==='phet'){await simulatePhet();return;} $('simulation-state').textContent='Computing…';
     const scene=await resolveScene(version);if(!scene||version!==requestId)return;
     const payload=mode==='optics'?opticalRequest(scene):mode==='mechanics'?{...scene.mechanics,variables:scene.equations?.variables||''}:mode==='chemistry'?{...scene.chemistry,equation_variables:scene.equations?.variables||''}:scene[mode];
     const response=await lexpoApi('/api/'+(mode==='math'?'formula':mode),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -228,7 +231,7 @@ async function simulate(version = ++requestId) {
   } catch(error) { if(requestId!==version)return; $('simulation-state').textContent='Check parameters'; $('status').textContent=error.message; notify(error.message,true); } finally {simulationRequests--;updateEquationStrip();}
 }
 function renderMetrics() {
-  if(project.mode==='experiments'){renderLabMetrics();return;} if(project.mode==='phet'){renderPhetMetrics();return;}
+  if(project.mode==='wetlab'){renderWetMetrics();return;} if(project.mode==='experiments'){renderLabMetrics();return;} if(project.mode==='phet'){renderPhetMetrics();return;}
   const result=data[project.mode]; let html='';
   if(project.mode==='optics') { const segments=result?.segments??[]; html=metric('Emitted rays',result?.rays??'—')+metric('Ray segments',segments.length)+metric('Optical elements',project.objects.filter(o=>o.kind!=='source').length); $('play-data').textContent='Snell’s law · Geometric optics'; }
   if(project.mode==='mechanics') { html=metric('Peak altitude',format(result?.peak),'m')+metric('Horizontal range',format(result?.range),'m')+metric('Flight time',format(result?.duration),'s'); $('play-data').textContent=`t = ${format(time,2)} s · RK4 integration`; }
@@ -330,22 +333,22 @@ function drawChemistry() {
   chartPlot(series,'Time (s)','Concentration (M)',sample?[sample[0],sample[1]]:null);
 }
 function drawMath(){const r=data.math;if(r)chartPlot([{name:'f('+effectiveProject().math.variable+')',color:colors.cyan,points:r.samples}],effectiveProject().math.variable,'f('+effectiveProject().math.variable+')',[effectiveProject().math.at,r.result]);}
-function draw() { ctx.clearRect(0,0,width,height);ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);const mode=project.mode;$('scale').style.display=mode==='optics'?'block':'none';if(mode==='optics')drawOptics();if(mode==='mechanics')drawMechanics();if(mode==='chemistry')drawChemistry();if(mode==='math')drawMath();if(mode==='experiments')drawLab(); }
+function draw() { ctx.clearRect(0,0,width,height);ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);const mode=project.mode;$('scale').style.display=mode==='optics'?'block':'none';if(mode==='optics')drawOptics();if(mode==='mechanics')drawMechanics();if(mode==='chemistry')drawChemistry();if(mode==='math')drawMath();if(mode==='experiments')drawLab();if(mode==='wetlab')drawWetLab(); }
 function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=window.devicePixelRatio||1;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
 new ResizeObserver(resize).observe($('viewport'));
 function segmentDistance(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;const t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);}
 function contains(p,vertices) {let inside=false;for(let i=0,j=vertices.length-1;i<vertices.length;j=i++){const [x,y]=vertices[i],[u,v]=vertices[j];if((y>p[1])!==(v>p[1])&&p[0]<(u-x)*(p[1]-y)/(v-y)+x)inside=!inside;}return inside;}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(view==='3d'&&project.mode!=='experiments'&&project.mode!=='phet'){drag={orbit:true,x:e.clientX,y:e.clientY};return;}if(project.mode!=='optics')return;const p=worldPoint(x,y);const displayed=[...effectiveProject().objects].reverse().find(o=>{if(o.kind==='source')return Math.hypot(p[0]-o.x,p[1]-o.y)<30;try{return polygons(o).some(v=>contains(p,v)||v.some((a,i)=>i>0&&segmentDistance(p,v[i-1],a)<10))||Math.hypot(p[0]-o.x,p[1]-o.y)<10;}catch{return false;}});const object=displayed&&project.objects.find(o=>o.id===displayed.id);if(object){selectObject(object.id);drag={object,dx:p[0]-object.x,dy:p[1]-object.y};}else{selected=null;renderLibrary();renderInspector();draw();}});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.orbit){yaw-=(e.clientX-drag.x)*.008;pitch=Math.max(.15,Math.min(1.45,pitch+(e.clientY-drag.y)*.008));drag.x=e.clientX;drag.y=e.clientY;draw();return;}const rect=canvas.getBoundingClientRect(),p=worldPoint(e.clientX-rect.left,e.clientY-rect.top);drag.object.x=Math.round(p[0]-drag.dx);drag.object.y=Math.round(p[1]-drag.dy);$('inspector').querySelector('[data-field=x]').value=drag.object.x;$('inspector').querySelector('[data-field=y]').value=drag.object.y;draw();schedule();});
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(view==='3d'&&project.mode!=='experiments'&&project.mode!=='phet'){drag={orbit:true,x:e.clientX,y:e.clientY};return;}if(project.mode==='wetlab'){if(view!=='2d')return;const item=wetHitTest(e.clientX,e.clientY);if(item){selectWet(item.id);const p=worldPoint(x,y);drag={wet:item,dx:p[0]-item.x,dy:p[1]-item.y};}return;}if(project.mode!=='optics')return;const p=worldPoint(x,y);const displayed=[...effectiveProject().objects].reverse().find(o=>{if(o.kind==='source')return Math.hypot(p[0]-o.x,p[1]-o.y)<30;try{return polygons(o).some(v=>contains(p,v)||v.some((a,i)=>i>0&&segmentDistance(p,v[i-1],a)<10))||Math.hypot(p[0]-o.x,p[1]-o.y)<10;}catch{return false;}});const object=displayed&&project.objects.find(o=>o.id===displayed.id);if(object){selectObject(object.id);drag={object,dx:p[0]-object.x,dy:p[1]-object.y};}else{selected=null;renderLibrary();renderInspector();draw();}});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.orbit){yaw-=(e.clientX-drag.x)*.008;pitch=Math.max(.15,Math.min(1.45,pitch+(e.clientY-drag.y)*.008));drag.x=e.clientX;drag.y=e.clientY;draw();return;}const rect=canvas.getBoundingClientRect(),p=worldPoint(e.clientX-rect.left,e.clientY-rect.top);if(drag.wet){drag.wet.x=Math.max(-510,Math.min(510,Math.round(p[0]-drag.dx)));drag.wet.y=Math.max(-240,Math.min(240,Math.round(p[1]-drag.dy)));draw();return;}drag.object.x=Math.round(p[0]-drag.dx);drag.object.y=Math.round(p[1]-drag.dy);$('inspector').querySelector('[data-field=x]').value=drag.object.x;$('inspector').querySelector('[data-field=y]').value=drag.object.y;draw();schedule();});
 canvas.addEventListener('pointerup',()=>{drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
 function changeZoom(multiplier){zoom=Math.max(.35,Math.min(4,zoom*multiplier));draw();}
 canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(e.deltaY<0?1.12:.89);},{passive:false});
 $('zoom-in').onclick=()=>changeZoom(1.2);$('zoom-out').onclick=()=>changeZoom(1/1.2);$('fit').onclick=()=>{zoom=1;yaw=-.39;pitch=.72;draw();};$('grid').onclick=()=>{showGrid=!showGrid;$('grid').classList.toggle('selected',showGrid);draw();};
 $('modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode);};$('view-tabs').onclick=e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view);};
-$('library').onclick=e=>{const add=e.target.closest('[data-add]'),object=e.target.closest('[data-select]');if(add)addObject(add.dataset.add);if(object)selectObject(Number(object.dataset.select));};$('presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(b)loadPreset(b.dataset.preset);};
-$('reset').onclick=()=>{const modes={optics:'focus',mechanics:'earth',chemistry:'bimolecular',math:'kinematic',experiments:'reset',phet:'reset'};loadPreset(modes[project.mode]);notify('Experiment reset.');};
-$('play').onclick=()=>{if(project.mode==='phet'){runPhet();return;} if(['optics','math','experiments'].includes(project.mode)){schedule();return;}const r=data[project.mode];if(!r){schedule();return;}if(time>=(project.mode==='mechanics'?r.duration:project.chemistry.duration))time=0;playing=!playing;lastFrame=0;$('simulation-state').textContent=playing?'Running':'Ready';renderMetrics();};
-$('stop').onclick=()=>{if(project.mode==='experiments'){labSweep=false;setView('2d');schedule();return;}if(project.mode==='phet'){resetPhet();return;}playing=false;time=0;$('simulation-state').textContent='Ready';renderMetrics();draw();};
+$('library').onclick=e=>{if(e.target.closest('#open-wetlab')){setMode('wetlab');return;}const add=e.target.closest('[data-add]'),object=e.target.closest('[data-select]');if(add)addObject(add.dataset.add);if(object)selectObject(Number(object.dataset.select));};$('presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(b)loadPreset(b.dataset.preset);};
+$('reset').onclick=()=>{const modes={optics:'focus',mechanics:'earth',chemistry:'bimolecular',wetlab:'reset',math:'kinematic',experiments:'reset',phet:'reset'};loadPreset(modes[project.mode]);notify('Experiment reset.');};
+$('play').onclick=()=>{if(project.mode==='wetlab'){runWetAction();return;}if(project.mode==='phet'){runPhet();return;} if(['optics','math','experiments'].includes(project.mode)){schedule();return;}const r=data[project.mode];if(!r){schedule();return;}if(time>=(project.mode==='mechanics'?r.duration:project.chemistry.duration))time=0;playing=!playing;lastFrame=0;$('simulation-state').textContent=playing?'Running':'Ready';renderMetrics();};
+$('stop').onclick=()=>{if(project.mode==='wetlab'){wetUndoAction();return;}if(project.mode==='experiments'){labSweep=false;setView('2d');schedule();return;}if(project.mode==='phet'){resetPhet();return;}playing=false;time=0;$('simulation-state').textContent='Ready';renderMetrics();draw();};
 function animate(stamp){tickEquations(stamp);if(playing){if(lastFrame)time+=Math.min((stamp-lastFrame)/1000,.15);lastFrame=stamp;const end=project.mode==='mechanics'?data.mechanics?.duration:project.chemistry.duration;if(time>=end){time=end;playing=false;$('simulation-state').textContent='Complete';}renderMetrics();draw();}requestAnimationFrame(animate);}
 requestAnimationFrame(animate);
 $('save').onclick=()=>{try{localStorage.setItem('lexpo-project-v1',JSON.stringify(project));notify('Project saved on this computer.');}catch(e){notify(e.message,true);}};
@@ -353,6 +356,6 @@ $('export').onclick=()=>{const blob=new Blob([JSON.stringify(project,null,2)],{t
 function restore(saved){if(saved.version!==1||!Array.isArray(saved.objects)||!Object.keys(titles).includes(saved.mode)||!saved.objects.every(o=>types[o.kind]))throw Error('This is not a supported Lexpo project.');project={version:1,mode:'optics',objects:[],optics:{ambient:1.000293,bounces:16},...structuredClone(defaults),...saved};resetDerived();nextId=Math.max(0,...project.objects.map(o=>o.id))+1;selected=project.objects[0]?.id;setMode(project.mode);}
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{if(e.target.files[0]){restore(JSON.parse(await e.target.files[0].text()));notify('Project opened.');}}catch(err){notify(err.message,true);}e.target.value='';};
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.key==='Delete'&&project.mode==='optics'&&selected)removeSelected();});
-initWorkbench();
+initWorkbench();initWetLab();
 try{const saved=localStorage.getItem('lexpo-project-v1');if(saved)restore(JSON.parse(saved));else refresh();}catch{refresh();}
 initProjects();

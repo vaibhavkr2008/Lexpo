@@ -61,7 +61,7 @@ function toggleEquationAnimation(){equationAnimation=!equationAnimation;equation
 function updateEquationStrip(){
   const strip=$('equation-strip');if(!strip)return;
   const s=project.equations;
-  strip.hidden=!(hasEquations()&&project.mode!=='phet'&&uiLevel==='advanced');
+  strip.hidden=!(hasEquations()&&!['phet','wetlab'].includes(project.mode)&&uiLevel==='advanced');
   if(!s)return;
   $('equation-time').max=s.duration;$('equation-time').value=s.time;$('equation-clock').max=s.duration;if(document.activeElement!==$('equation-clock'))$('equation-clock').value=Number(s.time.toFixed(2));
   $('equation-play').textContent=equationAnimation?'Pause':'Animate';
@@ -70,7 +70,7 @@ function updateEquationStrip(){
 }
 
 function tickEquations(stamp){
-  if(!equationAnimation||!hasEquations()||project.mode==='phet'){equationLastFrame=0;return;}
+  if(!equationAnimation||!hasEquations()||['phet','wetlab'].includes(project.mode)){equationLastFrame=0;return;}
   if(!equationLastFrame){equationLastFrame=stamp;return;}
   if(stamp-equationLastFrame<130 || equationRequestInProgress || simulationRequests>0)return;
   const s=equationSettings(),dt=Math.min(.25,(stamp-equationLastFrame)/1000);equationLastFrame=stamp;
